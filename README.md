@@ -1,93 +1,26 @@
-# المرصد الوطني لمؤشرات الفساد - هيئة مكافحة الفساد
+# المرصد الوطني لمؤشرات النزاهة ومكافحة الفساد
+# National Observatory for Integrity and Anti-Corruption Indicators
 
-منصة وطنية فلسطينية تفاعلية لرصد وتحليل ونشر مؤشرات النزاهة والشفافية ومكافحة الفساد، مبنية بالاعتماد على البيانات الإحصائية الرسمية. تستهدف المواطنين والباحثين والإعلاميين وصناع القرار، وتوفر لوحات بيانات تفاعلية وخريطة جغرافية ومؤشرات وتقارير.
+A national public portal for monitoring and analyzing integrity and anti-corruption indicators in Palestine, built with React 19, TypeScript, TanStack Start/Router/Query, Vite, Nitro, Tailwind CSS 4, Recharts, and an MSSQL backend, deployed on Vercel.
 
-> National Corruption Indicators Observatory — Anti-Corruption Commission
+## Key Features & Architecture
 
-## المميزات الرئيسية
+- **Bilingual (Arabic RTL default / English LTR)**: Translations live in `src/i18n/ar.ts` and `src/i18n/en.ts`, backed by a single source of truth for official terminology in `src/i18n/terms.ts`.
+- **Interactive Dashboard (`/dashboard`)**: 9 aggregated national indicator cards covering 2022–2025, with year filters, Count/Share toggles, toggleable data tables, and source footnotes.
+- **Main Indicators (`/main-indicators`)**: 21 visible indicators (14 published with data, 7 marked "Under Development"), controlled centrally by `src/data/publication-policy.ts`.
+- **Key Figures (`/indicators`)**: High-level national figures and ratios obeying the publication policy.
+- **Reports & Publications (`/reports`)**: Annual Reports, Specialized Reports, Opinion Surveys, and International Spotlights, with structured report details and PDF downloads.
+- **Unlinked SVG Map (`/map`)**: Retained as an unlinked route with `noindex` meta (not linked from navigation, search, or sitemap).
 
-- **ثنائي اللغة بالكامل (عربي / English)**: نظام i18n موحّد عبر `src/i18n/` يشمل واجهة الاستخدام (`t()`)، وبيانات المحتوى (`d()`)، والاتجاه RTL/LTR، وتنسيق الأرقام حسب اللغة (ar-EG / en-US).
-- **لوحة بيانات تفاعلية** (`/dashboard`): بطاقات KPIs ورسوم بيانية (خطي/أعمدة/دائري/دونات) عبر Recharts لكتالوج المؤشرات.
-- **خريطة فلسطين التفاعلية** (في الصفحة الرئيسية بقسم `#complaints-by-governorate`): خريطة Leaflet تفاعلية للمحافظات تعرض الشكاوى والبلاغات بتدرج أخضر حسب الكثافة، مع بيانات قطاع غزة 2024. (الرابط القديم `/map` يُحوَّل تلقائياً للقسم.)
-- **المؤشرات الرئيسية** (`/main-indicators`): 29 مؤشراً رئيسياً مع مصفوفة جهود إنفاذ القانون، قابلة للطباعة والتصدير إلى Excel.
-- **قسم التقارير** (`/reports`): مكتبة تقارير (سنوية، متخصصة، استطلاعات رأي، إضاءات دولية) مع صفحة إدارة تعتمد على Supabase.
-- **قصص البيانات** (`/stories`) و **رحلة المرصد** (`/journey`) ومكونات توضيحية تفاعلية.
-- **نظام قراءة صوتية (TTS)**: قراءة محتوى الصفحة صوتياً مع تحسين اختيار الأصوات العربية الطبيعية.
-- **أداة وصول (Accessibility Widget)**: تحسينات لضعاف البصر وتفضيلات القراءة.
-- **تصميم متجاوب** احترافي بألوان حكومية (كحلي داكن + أخضر)، يعمل على الجوال والحاسوب.
+## Publication Policy
 
-## التقنيات
+- Only aggregated national yearly totals and shares are published.
+- Restricted breakdowns (governorate, sector, entity, job grade, gender, processing durations, detainees, fugitives, imprisonment details, staffing ratios) are excluded.
+- **Small-number rule**: Counts from 1 to 4 are rendered as «أقل من 5» / "Less than 5" via `formatCount` and `formatShare` in `src/lib/publication-format.ts`.
 
-| التقنية | الاستخدام |
-| --- | --- |
-| TanStack Start / React 19 | إطار التطبيق (SSR) والمسارات |
-| TypeScript | اللغة الأساسية |
-| Vite | أداة البناء |
-| Tailwind CSS v4 | التنسيق والتصميم |
-| Recharts | الرسوم البيانية |
-| Leaflet + react-leaflet | الخريطة التفاعلية |
-| Supabase | قاعدة البيانات والمصادقة (صفحة إدارة التقارير) |
-| @tanstack/react-query | إدارة البيانات من الخادم |
+## Data Pipeline & Verification
 
-## هيكل المشروع
-
-```
-src/
-├── components/
-│   ├── accessibility/   # أداة الوصول
-│   ├── reports/         # مكوّنات التقارير (القائمة/البطاقة/النموذج)
-│   ├── site/            # التخطيط العام، الخريطة، بطاقات الإحصاء، الرسوم
-│   ├── tts/             # القراءة الصوتية (ReadAloud)
-│   └── ui/              # مكوّنات الواجهة
-├── i18n/                # نظام الترجمة (ar.ts / en.ts / data.ts / index.ts)
-├── lib/                 # الدوال والخدمات (reports.functions, use-auth, excel…)
-├── data/                # كتالوج المؤشرات والبيانات النموذجية
-├── integrations/supabase/
-└── routes/              # مسارات الصفحات
-```
-
-## التشغيل محلياً
-
-تتطلب Node.js و npm — [التحميل عبر nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone https://github.com/MuhnnadQatanani1/dashpord-PACC.git
-cd dashpord-PACC
-npm i
-npm run dev
-```
-
-يفتح التطبيق على `http://localhost:3000`.
-
-## الأوامر المتاحة
-
-| الأمر | الوظيفة |
-| --- | --- |
-| `npm run dev` | تشغيل خادم التطوير |
-| `npm run build` | بناء نسخة الإنتاج (client + SSR + Nitro) |
-| `npm run preview` | معاينة نسخة الإنتاج |
-| `npm run lint` | فحص الأكواد (ESLint + Prettier) |
-| `npm run format` | تنسيق الأكواد (Prettier) |
-
-## نظام الترجمة
-
-- `src/i18n/ar.ts` و `src/i18n/en.ts`: قواميس الواجهة (يجب أن تكون متكافئة المفاتيح).
-- `src/i18n/data.ts`: ترجمة بيانات المحتوى العربي (كتالوج المؤشرات، الخريطة، التقارير).
-- `useLocale()` يوفر: `t()` للواجهة، `d(ar)` لبيانات المحتوى، `pick(ar, en)`، و `locale/dir/isRtl`.
-- اللغة الافتراضية هي العربية (RTL) ويتم تخزين الاختيار في `localStorage` بمفتاح `pacc-locale`.
-
-## قاعدة البيانات
-
-التطبيق يستخدم Supabase لتخزين التقارير والمصادقة في صفحة إدارة التقارير، مع وجود بيانات نموذجية (mock) كبديل تلقائي عند غياب الاتصال. مخطط الجدول موجود في:
-
-```
-supabase/migrations/20260816090000_create_reports_table.sql
-```
-
-## النشر
-
-البناء يستهدف منصة Cloudflare (Nitro preset: `cloudflare-module`). بعد `npm run build`، يمكن النشر عبر:
-
-```sh
-npx nitro deploy --prebuilt
-```
+- **Source workbook**: `docs/source-data/finaldata_formatted_unified_v5.xlsx` (excluded from version control and Vercel builds via `.gitignore` and `.vercelignore`).
+- **Import**: `node scripts/import-finaldata.mjs` reads only allowed sheets by name and emits `src/data/generated/observatory-data.ts`.
+- **Verification**: `node scripts/verify-data.mjs` (runs automatically in `npm run build`) verifies that all sub-totals match stated totals and no restricted fields exist in generated data.
+- **Terminology check**: `npm run check:terms` (`scripts/check-terms.mjs`) enforces official terminology across `src/`, `public/`, and `README.md`.

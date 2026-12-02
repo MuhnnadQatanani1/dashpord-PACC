@@ -28,6 +28,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Source data (restricted)
+docs/source-data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

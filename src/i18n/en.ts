@@ -1,4 +1,5 @@
 import type { Dict } from "./ar";
+import { TERMS } from "./terms";
 
 export const en: Dict = {
   "common.loading": "Loading...",

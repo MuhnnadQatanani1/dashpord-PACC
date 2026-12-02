@@ -30,7 +30,7 @@ const NAV: NavItem[] = [
     label: "nav.data",
     children: [
       { to: "/dashboard", label: "nav.dashboard" },
-      { to: "/map", label: "nav.map" },
+      { to: "/spotlight", label: "nav.spotlight" },
       { to: "/indicators", label: "nav.spotlight" },
       { to: "/stories", label: "nav.stories" },
     ],

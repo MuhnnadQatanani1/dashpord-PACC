@@ -1,3 +1,5 @@
+import { TERMS } from "./terms";
+
 export const ar = {
   "common.loading": "جارٍ التحميل...",
   "common.error": "حدث خطأ ما",
@@ -726,4 +728,4 @@ export const ar = {
   "ind.backToDashboard": "← لوحة البيانات",
 } as const;
 
-export type Dict = typeof ar;
+export type Dict = Record<keyof typeof ar, string>;

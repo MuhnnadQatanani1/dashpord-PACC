@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-import { frameworkCriteria } from "@/lib/observatory-framework";
+import { frameworkCriteria } from "@/lib/efforts-framework";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { exportPrintDoc } from "@/lib/export-pdf";
 import { FileDown, Gavel, Handshake, Zap, Eye, Scale } from "lucide-react";

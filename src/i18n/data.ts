@@ -246,22 +246,7 @@ export const dataEn: Record<string, string> = {
   "قطاع غزة": "Gaza Strip",
 
   // Governorate names
-  جنين: "Jenin",
-  طوباس: "Tubas",
-  طولكرم: "Tulkarm",
-  نابلس: "Nablus",
-  قلقيلية: "Qalqilya",
-  سلفيت: "Salfit",
-  "رام الله والبيرة": "Ramallah and Al-Bireh",
-  أريحا: "Jericho",
-  القدس: "Jerusalem",
-  "بيت لحم": "Bethlehem",
-  الخليل: "Hebron",
-  "شمال غزة": "North Gaza",
   غزة: "Gaza",
-  "دير البلح": "Deir al-Balah",
-  "خان يونس": "Khan Younis",
-  رفح: "Rafah",
 
   // Dashboard catalog columns
   "التكييف الأولي": "Initial classification",
@@ -464,8 +449,6 @@ export const dataEn: Record<string, string> = {
     "An indicator measuring the number of complaints and reports received by the Anti-Corruption Commission.",
   "مجموع الشكاوى والبلاغات الواردة لهيئة مكافحة الفساد سنوياً":
     "Total complaints and reports received by the Anti-Corruption Commission annually",
-  "طبيعة الإجراء/ جنس مقدمي الشكوى/البلاغ، العمر، الدرجة الوظيفية للمشتكي، مصدر تقديم الشكوى/البلاغ، التكييف الأولي لشبهات الفساد، طريقة استلام الشكوى/البلاغ، القطاع، الجهة المشتكى عليها، جنس المشتكى عليهم.":
-    "Nature of action / gender of complainants, age, complainant's job rank, complaint submission source, initial classification of corruption suspicions, complaint receipt method, sector, complained-against entity, gender of the complained-against.",
 
   // Main indicators — indicator 4
   "مؤشر يقيس عدد المشتبه بهم المحالين من هيئة مكافحة الفساد إلى نيابة مكافحة الفساد":
@@ -555,8 +538,6 @@ export const dataEn: Record<string, string> = {
     "An indicator measuring the number of persons required to file financial disclosure declarations",
   "عدد المكلفين بإقرارات الذمة المالية بموجب إشعار خلال الفترة الزمنية المحددة.":
     "Number of persons required to file financial disclosure declarations by notice within the specified time period.",
-  "الجنس، القطاع، فئة المكلف، جهة العمل، حالة التكليف، الدرجة الوظيفية":
-    "Gender, sector, filer category, employer, filing status, job rank",
 
   // Main indicators — indicator 14
   "إقرارات الذمة المالية الموزعة على المكلفين في الجهات الخاضعة.":
@@ -573,8 +554,6 @@ export const dataEn: Record<string, string> = {
     "An indicator measuring the share of completed declarations out of the total requested declarations.",
   "عدد الإقرارات التي طلبتها هيئة مكافحة الفساد مقسوماً على عدد الإقرارات التي استلمتها هيئة مكافحة الفساد فعلياً مضروباً بـ 100%.":
     "Number of declarations requested by the Commission divided by the number actually received by the Commission, multiplied by 100%.",
-  "الجنس، القطاع، جهة العمل، فئة المكلف، نوع الإقرار، الدرجة الوظيفية.":
-    "Gender, sector, employer, filer category, declaration type, job rank.",
 
   // Main indicators — indicator 16
   "عدد الأشخاص الذين تم فض إقرار الذمة المالية المرتبط بهم لأغراض الفحص بسبب شكوى أو بلاغ ورد لهيئة مكافحة الفساد أو اطلاع.":

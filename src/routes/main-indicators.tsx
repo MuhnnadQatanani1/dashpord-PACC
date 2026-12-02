@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { isIndicatorVisible } from "@/data/publication-policy";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { exportPrintDoc } from "@/lib/export-pdf";
@@ -161,7 +162,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "15",
-        titleAr: "مدة معالجة الشكوى والقضية عبر مراحل إنفاذ القانون",
+        titleAr: "مدة معالجة الشكاوى والبلاغات والقضية عبر مراحل إنفاذ القانون",
         titleEn: "Time taken to process complaints and cases across law-enforcement stages",
         unitAr: "مدة زمنية",
         unitEn: "Time period",
@@ -234,7 +235,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "25",
-        titleAr: "نسبة اقرارات الذمة المالية المستوفاة",
+        titleAr: "نسبة إقرارات الذمة المالية المستوفاة",
         titleEn: "Percentage of completed financial disclosure statements",
         unitAr: "نسبة",
         unitEn: "Percentage",
@@ -291,6 +292,11 @@ const BANDS: IndicatorBand[] = [
     ],
   },
 ];
+
+const VISIBLE_BANDS: IndicatorBand[] = BANDS.map((band) => ({
+  ...band,
+  indicators: band.indicators.filter((ind) => isIndicatorVisible(ind.id)),
+})).filter((band) => band.indicators.length > 0);
 
 /** Single gold band for every indicator card — one colour, not a rainbow. */
 const INDICATOR_COLORS = [
@@ -357,7 +363,7 @@ function PrintDocument() {
         {intro && <p className="print-doc__intro">{intro}</p>}
       </header>
 
-      {BANDS.map((band) => (
+      {VISIBLE_BANDS.map((band) => (
         <section key={band.id} className="print-doc__section">
           <h2>
             {isArabic ? band.labelAr : band.labelEn}: {isArabic ? band.titleAr : band.titleEn}
@@ -415,7 +421,7 @@ function MainIndicators() {
           </div>
 
           <div className="space-y-16">
-            {BANDS.map((band) => {
+            {VISIBLE_BANDS.map((band) => {
               return (
                 <section key={band.id}>
                   <div className="mb-6 max-w-[900px]">

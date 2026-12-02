@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-import { dataSource } from "@/lib/mock-data";
+import { OBSERVATORY_DATA } from "@/data/generated/observatory-data";
+import { formatCount } from "@/lib/publication-format";
+import { TERMS } from "@/i18n/terms";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { Flag } from "lucide-react";
 
@@ -18,8 +20,23 @@ export const Route = createFileRoute("/journey")({
 });
 
 function Journey() {
-  const { t, d } = useLocale();
-  const milestones = dataSource.getJourney();
+  const { t, locale, dir } = useLocale();
+  const isAr = locale === "ar";
+
+  const milestones = OBSERVATORY_DATA.years.map((year) => {
+    const complaints = OBSERVATORY_DATA.complaintsBySource.find((r) => r.year === year)?.total ?? 0;
+    const investigations = OBSERVATORY_DATA.investigationByCrime.find((r) => r.year === year)?.total ?? 0;
+    const court = OBSERVATORY_DATA.prosecutionAndCourt.find((r) => r.year === year)?.casesReferredToCourt ?? 0;
+    const verdicts = OBSERVATORY_DATA.courtVerdicts.find((r) => r.year === year)?.total ?? 0;
+
+    return {
+      year,
+      title: isAr ? `حصاد عام ${year}` : `Year ${year} Overview`,
+      summary: isAr
+        ? `${TERMS.concepts.complaintsAndReports.ar}: ${formatCount(complaints, "ar")} | ${TERMS.dashboardCards.investigationByCrime.ar}: ${formatCount(investigations, "ar")} | ${TERMS.dashboardCards.casesReferredToCourt.ar}: ${formatCount(court, "ar")} | ${TERMS.dashboardCards.casesAdjudicated.ar}: ${formatCount(verdicts, "ar")}`
+        : `${TERMS.concepts.complaintsAndReports.en}: ${formatCount(complaints, "en")} | ${TERMS.dashboardCards.investigationByCrime.en}: ${formatCount(investigations, "en")} | ${TERMS.dashboardCards.casesReferredToCourt.en}: ${formatCount(court, "en")} | ${TERMS.dashboardCards.casesAdjudicated.en}: ${formatCount(verdicts, "en")}`,
+    };
+  });
 
   return (
     <SiteLayout>
@@ -29,34 +46,25 @@ function Journey() {
         description={t("journey.desc")}
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
-        <h2 className="mb-10 text-3xl font-bold text-primary">{t("journey.timelineTitle")}</h2>
-        <div className="relative">
-          <div className="absolute right-4 top-0 hidden h-full w-0.5 bg-gradient-to-b from-primary via-accent to-primary/30 md:block" />
-          <ol className="space-y-6">
-            {milestones.map((m, i) => (
-              <li key={m.year} className="relative md:pr-16">
-                <div className="absolute right-0 top-1 hidden h-9 w-9 items-center justify-center rounded-full gradient-accent text-accent-foreground shadow-elevated md:flex">
-                  <Flag className="h-4 w-4" />
-                </div>
-                <article
-                  className={`rounded-2xl border border-border bg-card p-6 shadow-soft transition-transform hover:-translate-y-1 hover:shadow-elevated ${
-                    i === 2 ? "border-accent/50 ring-2 ring-accent/20" : ""
-                  }`}
-                >
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <div className="text-2xl font-black bg-gradient-to-l from-primary to-accent bg-clip-text text-transparent">
-                      {m.year}
-                    </div>
-                    <h3 className="text-lg font-bold text-primary">{d(m.title)}</h3>
-                  </div>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{d(m.description)}</p>
-                </article>
-              </li>
-            ))}
-          </ol>
+      <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8" dir={dir}>
+        <div className="space-y-6">
+          {milestones.map((m) => (
+            <div
+              key={m.year}
+              className="flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-sm"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-white">
+                <Flag className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-sm font-bold text-gold">{m.year}</div>
+                <h3 className="mt-1 text-lg font-bold text-foreground">{m.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{m.summary}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
     </SiteLayout>
   );
 }

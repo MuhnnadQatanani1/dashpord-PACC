@@ -15,7 +15,7 @@ import {
   AreaChart,
   Area,
 } from "recharts";
-import type { TimePoint, SectorSlice, CrimeSlice, YearSeries } from "@/lib/mock-data";
+import type { TimePoint, SectorSlice, CrimeSlice, YearSeries } from "@/lib/chart-types";
 
 /**
  * Chart tokens — driven by CSS custom properties so charts stay

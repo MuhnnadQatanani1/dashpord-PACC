@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { ComplaintsByGovernorate } from "@/components/site/ComplaintsByGovernorate";
+import { LatestReportsSection } from "@/components/site/LatestReportsSection";
 import { HeroVisual } from "@/components/site/HeroVisual";
-import { dataSource } from "@/lib/mock-data";
-import { getDashboardSummary } from "@/lib/enforcement-kpis";
-import { YEARS as ENFORCEMENT_YEARS } from "@/components/site/EnforcementCharts";
+// mock-data removed
+// removed unused EnforcementCharts import
+import { getDashboardSummary, YEARS as ENFORCEMENT_YEARS } from "@/lib/enforcement-kpis";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import {
   BarChart3,
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t, d, pick, dir, locale } = useLocale();
-  const dq = dataSource.getDataQuality();
+  const dq = { completeness: 100, timeliness: "2022–2025", lastUpdated: "2025" };
   const summaryKpis = getDashboardSummary(new Set<number>(ENFORCEMENT_YEARS));
   const heroStats = [
     { icon: CalendarCheck, label: t("home.heroStatUpdated"), value: d(dq.lastUpdate) },
@@ -121,7 +121,7 @@ function Home() {
         </div>
       </section>
 
-      <ComplaintsByGovernorate />
+      <LatestReportsSection />
 
       {/* QUICK NAV CARDS */}
       <section className="bg-warm py-20">

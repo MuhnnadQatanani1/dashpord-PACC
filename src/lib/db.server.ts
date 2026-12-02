@@ -47,6 +47,20 @@ async function ensureTables(pool: sql.ConnectionPool) {
   if (!colNames.includes("is_published")) {
     await pool.request().query("ALTER TABLE reports ADD is_published BIT NOT NULL DEFAULT 1");
   }
+  const extraReportCols: Array<[string, string]> = [
+    ["period_covered", "NVARCHAR(255) NULL"],
+    ["executive_summary_ar", "NVARCHAR(MAX) NULL"],
+    ["executive_summary_en", "NVARCHAR(MAX) NULL"],
+    ["methodology_ar", "NVARCHAR(MAX) NULL"],
+    ["methodology_en", "NVARCHAR(MAX) NULL"],
+    ["related_indicator_ids", "NVARCHAR(MAX) NULL"],
+    ["cover_url", "NVARCHAR(500) NULL"],
+  ];
+  for (const [colName, colType] of extraReportCols) {
+    if (!colNames.includes(colName)) {
+      await pool.request().query(`ALTER TABLE reports ADD ${colName} ${colType}`);
+    }
+  }
 
   await pool.request().query(`
     IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'admin_users')
