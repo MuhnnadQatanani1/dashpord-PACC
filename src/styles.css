@@ -524,34 +524,6 @@
   .glow-card::before { animation: none; }
 }
 
-/* Static vector map of Palestine */
-.static-map-bg {
-  fill: var(--warm);
-  stroke: var(--gold-light);
-  stroke-width: 1.6;
-  vector-effect: non-scaling-stroke;
-}
-.static-map-gov {
-  stroke: #ffffff;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-  transition: filter 160ms ease;
-  cursor: pointer;
-}
-.static-map-gov:hover,
-.static-map-gov.is-hover {
-  filter: brightness(0.9) saturate(1.05);
-}
-.static-map-gov.is-active {
-  filter: brightness(0.84) saturate(1.1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .static-map-gov {
-    transition: none;
-  }
-}
-
-
 /* Hero mini-chart motion — subtle, single pass */
 .chart-line-draw {
   stroke-dasharray: 240;

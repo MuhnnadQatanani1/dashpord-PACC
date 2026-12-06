@@ -81,12 +81,6 @@ export interface TeamMember {
   placeholder?: boolean;
 }
 
-export interface GovernorateData {
-  name: string;
-  complaints: number;
-  label: string;
-}
-
 export interface JourneyMilestone {
   year: string;
   title: string;
@@ -452,25 +446,6 @@ export const gaza2024 = {
     "حرمان مواطنين من المساعدات لغياب معايير واضحة للتوزيع.",
   ],
 };
-
-export const governorates: GovernorateData[] = [
-  { name: "جنين", label: "الشمال", complaints: 187 },
-  { name: "طوباس", label: "الشمال", complaints: 42 },
-  { name: "طولكرم", label: "الشمال", complaints: 96 },
-  { name: "نابلس", label: "الوسط", complaints: 312 },
-  { name: "قلقيلية", label: "الوسط", complaints: 58 },
-  { name: "سلفيت", label: "الوسط", complaints: 37 },
-  { name: "رام الله والبيرة", label: "الوسط", complaints: 423 },
-  { name: "أريحا", label: "الوسط", complaints: 29 },
-  { name: "القدس", label: "الوسط", complaints: 164 },
-  { name: "بيت لحم", label: "الجنوب", complaints: 73 },
-  { name: "الخليل", label: "الجنوب", complaints: 267 },
-  { name: "شمال غزة", label: "قطاع غزة", complaints: 156 },
-  { name: "غزة", label: "قطاع غزة", complaints: 402 },
-  { name: "دير البلح", label: "قطاع غزة", complaints: 89 },
-  { name: "خان يونس", label: "قطاع غزة", complaints: 178 },
-  { name: "رفح", label: "قطاع غزة", complaints: 73 },
-];
 
 // Sheet 24 — judicial seizure, investigation and evidence-gathering actions
 export const judicialActions: YearSeries[] = [
@@ -988,7 +963,6 @@ export const dataSource = {
   getAuditReports: () => auditReports,
   getMonitoring: () => monitoring,
   getSeizedFunds: () => seizedFunds,
-  getGovernorates: () => governorates,
   getGaza2024: () => gaza2024,
   getJudicialActions: () => judicialActions,
   getDerivedRates: () => derivedRates,

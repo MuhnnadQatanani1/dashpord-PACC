@@ -19,7 +19,6 @@ import { Route as IndicatorsRouteImport } from './routes/indicators'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as MainIndicatorsRouteImport } from './routes/main-indicators'
 import { Route as MainIndicatorsEffortsRouteImport } from './routes/main-indicators-efforts'
-import { Route as MapRouteImport } from './routes/map'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -80,11 +79,6 @@ const MainIndicatorsRoute = MainIndicatorsRouteImport.update({
 const MainIndicatorsEffortsRoute = MainIndicatorsEffortsRouteImport.update({
   id: '/main-indicators-efforts',
   path: '/main-indicators-efforts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapRoute = MapRouteImport.update({
-  id: '/map',
-  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodologyRoute = MethodologyRouteImport.update({
@@ -154,7 +148,6 @@ export interface FileRoutesByFullPath {
   '/journey': typeof JourneyRoute
   '/main-indicators': typeof MainIndicatorsRoute
   '/main-indicators-efforts': typeof MainIndicatorsEffortsRoute
-  '/map': typeof MapRoute
   '/methodology': typeof MethodologyRoute
   '/reports': typeof ReportsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -178,7 +171,6 @@ export interface FileRoutesByTo {
   '/journey': typeof JourneyRoute
   '/main-indicators': typeof MainIndicatorsRoute
   '/main-indicators-efforts': typeof MainIndicatorsEffortsRoute
-  '/map': typeof MapRoute
   '/methodology': typeof MethodologyRoute
   '/reports': typeof ReportsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -203,7 +195,6 @@ export interface FileRoutesById {
   '/journey': typeof JourneyRoute
   '/main-indicators': typeof MainIndicatorsRoute
   '/main-indicators-efforts': typeof MainIndicatorsEffortsRoute
-  '/map': typeof MapRoute
   '/methodology': typeof MethodologyRoute
   '/reports': typeof ReportsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -229,7 +220,6 @@ export interface FileRouteTypes {
     | '/journey'
     | '/main-indicators'
     | '/main-indicators-efforts'
-    | '/map'
     | '/methodology'
     | '/reports'
     | '/sitemap.xml'
@@ -253,7 +243,6 @@ export interface FileRouteTypes {
     | '/journey'
     | '/main-indicators'
     | '/main-indicators-efforts'
-    | '/map'
     | '/methodology'
     | '/reports'
     | '/sitemap.xml'
@@ -277,7 +266,6 @@ export interface FileRouteTypes {
     | '/journey'
     | '/main-indicators'
     | '/main-indicators-efforts'
-    | '/map'
     | '/methodology'
     | '/reports'
     | '/sitemap.xml'
@@ -302,7 +290,6 @@ export interface RootRouteChildren {
   JourneyRoute: typeof JourneyRoute
   MainIndicatorsRoute: typeof MainIndicatorsRoute
   MainIndicatorsEffortsRoute: typeof MainIndicatorsEffortsRoute
-  MapRoute: typeof MapRoute
   MethodologyRoute: typeof MethodologyRoute
   ReportsRoute: typeof ReportsRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -380,13 +367,6 @@ declare module '@tanstack/react-router' {
       path: '/main-indicators-efforts'
       fullPath: '/main-indicators-efforts'
       preLoaderRoute: typeof MainIndicatorsEffortsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/map': {
-      id: '/map'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/methodology': {
@@ -501,7 +481,6 @@ const rootRouteChildren: RootRouteChildren = {
   JourneyRoute: JourneyRoute,
   MainIndicatorsRoute: MainIndicatorsRoute,
   MainIndicatorsEffortsRoute: MainIndicatorsEffortsRoute,
-  MapRoute: MapRoute,
   MethodologyRoute: MethodologyRoute,
   ReportsRoute: ReportsRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { ComplaintsByGovernorate } from "@/components/site/ComplaintsByGovernorate";
 import { HeroVisual } from "@/components/site/HeroVisual";
 import { dataSource } from "@/lib/mock-data";
 import { getDashboardSummary } from "@/lib/enforcement-kpis";
@@ -40,7 +39,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { t, d, pick, dir, locale } = useLocale();
+  const { t, d, dir, locale } = useLocale();
   const dq = dataSource.getDataQuality();
   const summaryKpis = getDashboardSummary(new Set<number>(ENFORCEMENT_YEARS));
   const heroStats = [
@@ -120,8 +119,6 @@ function Home() {
           <p className="note-line">{t("dash2.carryOverNote")}</p>
         </div>
       </section>
-
-      <ComplaintsByGovernorate />
 
       {/* QUICK NAV CARDS */}
       <section className="bg-warm py-20">
