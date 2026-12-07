@@ -22,15 +22,6 @@ const prose = "text-justify text-lg leading-loose text-foreground/85";
 function About() {
   const { t, pick } = useLocale();
   const objectives = [t("about.obj1"), t("about.obj2"), t("about.obj3"), t("about.obj4")];
-  const journeySteps = [
-    t("about.jstep1"),
-    t("about.jstep2"),
-    t("about.jstep3"),
-    t("about.jstep4"),
-    t("about.jstep5"),
-    t("about.jstep6"),
-    t("about.jstep7"),
-  ];
   const dataSources = [t("about.data1"), t("about.data2"), t("about.data3")];
   const refs = [t("about.ref1"), t("about.ref2"), t("about.ref3")];
 
@@ -162,40 +153,6 @@ function About() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* رحلة انشاء المرصد */}
-      <section className="bg-surface py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="mb-12 max-w-3xl">
-            <h2 className="text-3xl font-bold text-primary md:text-4xl">
-              {t("about.journeyTitle")}
-            </h2>
-            <p className="mt-3 text-lg font-semibold leading-relaxed text-foreground">
-              {t("about.journeySubtitle")}
-            </p>
-            <p className={`mt-2 ${prose}`}>{t("about.journeyDesc")}</p>
-          </div>
-
-          <div className="relative max-w-3xl">
-            <div
-              aria-hidden="true"
-              className="absolute bottom-8 start-[27px] top-8 w-0.5 bg-accent/30 md:start-[35px]"
-            />
-            <ol className="space-y-8">
-              {journeySteps.map((s, i) => (
-                <li key={s} className="relative flex items-stretch gap-5 md:gap-7">
-                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full gradient-accent text-lg font-extrabold text-accent-foreground shadow-soft ring-4 ring-surface md:h-[70px] md:w-[70px] md:text-xl">
-                    {i + 1}
-                  </div>
-                  <div className={`${card} flex-1 p-6 md:p-8`}>
-                    <p className={`${prose} font-semibold`}>{s}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
       </section>
 
       {/* مصادر البيانات */}

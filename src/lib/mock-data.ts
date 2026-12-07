@@ -81,12 +81,6 @@ export interface TeamMember {
   placeholder?: boolean;
 }
 
-export interface JourneyMilestone {
-  year: string;
-  title: string;
-  description: string;
-}
-
 export interface EffortItem {
   title: string;
   description: string;
@@ -788,33 +782,6 @@ export const indicators: IndicatorGauge[] = [
   },
 ];
 
-// PACC + Observatory content
-export const observatoryJourney: JourneyMilestone[] = [
-  {
-    year: "2020",
-    title: "إدراج المرصد في الهيكل التنظيمي",
-    description: "أُدرج المرصد دائرةً في الهيكل التنظيمي لهيئة مكافحة الفساد.",
-  },
-  {
-    year: "16 أكتوبر 2022",
-    title: "اعتماد خطة عمل المرصد",
-    description:
-      "اعتمدت الهيئة خطة عمل المرصد لرصد مؤشرات إنفاذ القانون وتحليلها ومقارنتها عبر الزمن.",
-  },
-  {
-    year: "2022–2025",
-    title: "الفترة المرجعية للإصدار الأول",
-    description:
-      "جمع الإصدار الأول البيانات الرسمية المتاحة عن عشرة محاور لإنفاذ القانون، ووثّق الفجوات التي تحدّ من المقارنة.",
-  },
-  {
-    year: "المرحلة المقبلة",
-    title: "استكمال منظومة القياس",
-    description:
-      "حدّد التقرير أولويات التطوير، ومنها توحيد تعريفات البيانات وتحسين قابليتها للمقارنة واستكمال منهجية القياس.",
-  },
-];
-
 export const efforts: EffortItem[] = [
   {
     title: "بناء قاعدة البيانات الوطنية",
@@ -948,7 +915,6 @@ export const dataSource = {
   getDatasets: () => datasets,
   getStories: () => dataStories,
   getIndicators: () => indicators,
-  getJourney: () => observatoryJourney,
   getEfforts: () => efforts,
   getTeam: () => team,
   getDataQuality: () => dataQuality,

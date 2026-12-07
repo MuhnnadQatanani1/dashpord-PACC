@@ -2,7 +2,7 @@ import type { Locale } from "./index";
 
 /**
  * English counterparts for Arabic data-driven labels (indicator tables,
- * KPIs, journey milestones, sectors, crimes, governorates, stories…).
+ * KPIs, sectors, crimes, governorates, stories…).
  * Kept separate from the UI dictionary so data files stay untouched;
  * consumers render data labels through `d()` / `dt()`.
  */
@@ -13,21 +13,6 @@ export const dataEn: Record<string, string> = {
   "الملفات المحالة للنائب العام": "Files referred to the Attorney General",
   "القضايا المفصولة بحكم": "Cases concluded with a verdict",
   "المدانون في محكمة مكافحة الفساد": "Convicted persons in the Anti-Corruption Court",
-
-  // Journey milestones
-  "اعتماد منهجية المؤشرات": "Adoption of the indicator methodology",
-  "إطلاق المنصة الرقمية": "Launch of the digital platform",
-  "إصدار التقرير العلني الأول": "Publication of the first public report",
-  "التوسع في الشركاء": "Expanding partnerships",
-  "تحديث المؤشرات": "Updating the indicators",
-  "إطلاق لوحة البيانات التفاعلية": "Launch of the interactive dashboard",
-  "التغطية الجغرافية الكاملة": "Full geographic coverage",
-  "التقرير المفتوح والبيانات المفتوحة": "Open data and open reporting",
-  "توحيد المؤشرات مع المعايير الدولية": "Aligning indicators with international standards",
-  "أتمتة استخراج البيانات": "Automated data extraction",
-  "الإبلاغ عن المخاطر الاستباقية": "Proactive risk reporting",
-  "توسيع نطاق الحوكمة المحلية": "Expanding local governance scope",
-  "أرشفة وإتاحة البيانات للباحثين": "Archiving and providing data to researchers",
 
   // Complaint sources (sheet 28)
   أفراد: "Individuals",
@@ -85,22 +70,6 @@ export const dataEn: Record<string, string> = {
   "قطاع عام": "Public sector",
   جمعيات: "Associations",
   "اتحادات ونقابات": "Unions and syndicates",
-
-  // Journey milestones
-  "16 أكتوبر 2022": "16 October 2022",
-  "المرحلة المقبلة": "Next phase",
-  "إدراج المرصد في الهيكل التنظيمي": "Establishing the Observatory within the Commission",
-  "أُدرج المرصد دائرةً في الهيكل التنظيمي لهيئة مكافحة الفساد.":
-    "The Observatory became a department within the Anti-Corruption Commission.",
-  "اعتماد خطة عمل المرصد": "Adoption of the Observatory’s work plan",
-  "اعتمدت الهيئة خطة عمل المرصد لرصد مؤشرات إنفاذ القانون وتحليلها ومقارنتها عبر الزمن.":
-    "The Commission adopted the Observatory’s plan to monitor and analyze law enforcement indicators and compare them over time.",
-  "الفترة المرجعية للإصدار الأول": "Reporting period of the first edition",
-  "جمع الإصدار الأول البيانات الرسمية المتاحة عن عشرة محاور لإنفاذ القانون، ووثّق الفجوات التي تحدّ من المقارنة.":
-    "The first edition compiled available official data across ten law enforcement themes and documented gaps that limit comparison.",
-  "استكمال منظومة القياس": "Developing the measurement framework",
-  "حدّد التقرير أولويات التطوير، ومنها توحيد تعريفات البيانات وتحسين قابليتها للمقارنة واستكمال منهجية القياس.":
-    "The report identifies priorities including harmonizing data definitions, improving comparability, and completing the measurement methodology.",
 
   // Data quality
   "يناير 2026": "January 2026",

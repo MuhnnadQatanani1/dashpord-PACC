@@ -342,16 +342,6 @@ export const en: Dict = {
   "home.ctaProtection": "Request protection",
   "home.ctaContact": "Contact the Commission",
 
-  "meta.journeyTitle":
-    "The Journey of the Observatory | National Observatory for Integrity and Anti-Corruption Indicators",
-  "meta.journeyDesc":
-    "The interactive timeline of the journey of establishing the National Observatory for Integrity and Anti-Corruption Indicators.",
-  "journey.eyebrow": "The Journey",
-  "journey.title": "From an idea to a national data system",
-  "journey.desc":
-    "An interactive timeline highlighting the main phases of establishing the National Observatory for Integrity and Anti-Corruption Indicators.",
-  "journey.timelineTitle": "The Observatory Timeline",
-
   "meta.storiesTitle": "Data Stories | National Observatory",
   "meta.storiesDesc": "Guided reads of the key findings and trends in corruption indicators.",
   "stories.eyebrow": "Data Stories",
@@ -522,17 +512,6 @@ export const en: Dict = {
     "Build awareness of relevant international indicators and measures across Palestinian society, including among policymakers and experts.",
   "about.obj4":
     "Strengthen public and institutional trust in anti-corruption efforts by making information about these efforts available.",
-  "about.journeyTitle": "Establishing the Observatory",
-  "about.journeySubtitle": "Seven connected stages",
-  "about.journeyDesc":
-    "These stages evolve with practical experience and new developments, informed by international practice and requirements.",
-  "about.jstep1": "Diagnosing the reality of available data",
-  "about.jstep2": "Selecting measures and indicators in light of available data",
-  "about.jstep3": "Agreeing on the basic rules for the methodology of reading and analyzing data",
-  "about.jstep4": "Building a computerized program for the Observatory",
-  "about.jstep5": "Preparing and issuing specialized analytical reports",
-  "about.jstep6": "A plan for consultation with partners and expanding databases",
-  "about.jstep7": "Publishing, dissemination and exchange of expertise",
   "about.dataTitle": "Data sources",
   "about.data1":
     "Anti-Corruption Commission: administrative records and annual reports on complaints and reports, investigation files and referrals, protection requests, and financial disclosures, covering 2022–2025.",

@@ -16,7 +16,6 @@ import { Route as ConceptsRouteImport } from './routes/concepts'
 import { Route as CpanelRouteImport } from './routes/cpanel'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndicatorsRouteImport } from './routes/indicators'
-import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as MainIndicatorsRouteImport } from './routes/main-indicators'
 import { Route as MainIndicatorsEffortsRouteImport } from './routes/main-indicators-efforts'
 import { Route as MethodologyRouteImport } from './routes/methodology'
@@ -64,11 +63,6 @@ const DashboardRoute = DashboardRouteImport.update({
 const IndicatorsRoute = IndicatorsRouteImport.update({
   id: '/indicators',
   path: '/indicators',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JourneyRoute = JourneyRouteImport.update({
-  id: '/journey',
-  path: '/journey',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MainIndicatorsRoute = MainIndicatorsRouteImport.update({
@@ -145,7 +139,6 @@ export interface FileRoutesByFullPath {
   '/cpanel': typeof CpanelRoute
   '/dashboard': typeof DashboardRoute
   '/indicators': typeof IndicatorsRoute
-  '/journey': typeof JourneyRoute
   '/main-indicators': typeof MainIndicatorsRoute
   '/main-indicators-efforts': typeof MainIndicatorsEffortsRoute
   '/methodology': typeof MethodologyRoute
@@ -168,7 +161,6 @@ export interface FileRoutesByTo {
   '/cpanel': typeof CpanelRoute
   '/dashboard': typeof DashboardRoute
   '/indicators': typeof IndicatorsRoute
-  '/journey': typeof JourneyRoute
   '/main-indicators': typeof MainIndicatorsRoute
   '/main-indicators-efforts': typeof MainIndicatorsEffortsRoute
   '/methodology': typeof MethodologyRoute
@@ -192,7 +184,6 @@ export interface FileRoutesById {
   '/cpanel': typeof CpanelRoute
   '/dashboard': typeof DashboardRoute
   '/indicators': typeof IndicatorsRoute
-  '/journey': typeof JourneyRoute
   '/main-indicators': typeof MainIndicatorsRoute
   '/main-indicators-efforts': typeof MainIndicatorsEffortsRoute
   '/methodology': typeof MethodologyRoute
@@ -217,7 +208,6 @@ export interface FileRouteTypes {
     | '/cpanel'
     | '/dashboard'
     | '/indicators'
-    | '/journey'
     | '/main-indicators'
     | '/main-indicators-efforts'
     | '/methodology'
@@ -240,7 +230,6 @@ export interface FileRouteTypes {
     | '/cpanel'
     | '/dashboard'
     | '/indicators'
-    | '/journey'
     | '/main-indicators'
     | '/main-indicators-efforts'
     | '/methodology'
@@ -263,7 +252,6 @@ export interface FileRouteTypes {
     | '/cpanel'
     | '/dashboard'
     | '/indicators'
-    | '/journey'
     | '/main-indicators'
     | '/main-indicators-efforts'
     | '/methodology'
@@ -287,7 +275,6 @@ export interface RootRouteChildren {
   CpanelRoute: typeof CpanelRoute
   DashboardRoute: typeof DashboardRoute
   IndicatorsRoute: typeof IndicatorsRoute
-  JourneyRoute: typeof JourneyRoute
   MainIndicatorsRoute: typeof MainIndicatorsRoute
   MainIndicatorsEffortsRoute: typeof MainIndicatorsEffortsRoute
   MethodologyRoute: typeof MethodologyRoute
@@ -346,13 +333,6 @@ declare module '@tanstack/react-router' {
       path: '/indicators'
       fullPath: '/indicators'
       preLoaderRoute: typeof IndicatorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/journey': {
-      id: '/journey'
-      path: '/journey'
-      fullPath: '/journey'
-      preLoaderRoute: typeof JourneyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/main-indicators': {
@@ -478,7 +458,6 @@ const rootRouteChildren: RootRouteChildren = {
   CpanelRoute: CpanelRoute,
   DashboardRoute: DashboardRoute,
   IndicatorsRoute: IndicatorsRoute,
-  JourneyRoute: JourneyRoute,
   MainIndicatorsRoute: MainIndicatorsRoute,
   MainIndicatorsEffortsRoute: MainIndicatorsEffortsRoute,
   MethodologyRoute: MethodologyRoute,
