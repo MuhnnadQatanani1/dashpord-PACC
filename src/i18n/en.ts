@@ -537,7 +537,7 @@ export const en: Dict = {
   "about.data1":
     "Anti-Corruption Commission: administrative records and annual reports on complaints and reports, investigation files and referrals, protection requests, and financial disclosures, covering 2022–2025.",
   "about.data2":
-    "Anti-Corruption Prosecution and Anti-Corruption Court: administrative records and annual reports on criminal investigation files, referrals, cases, and judgments for 2022–2025, including court data available through the Mizan system.",
+    "Anti-Corruption Prosecution and Anti-Corruption Court: administrative records and annual reports on criminal investigation files, referrals, cases, and judgments for 2022–2025.",
   "about.data3":
     "Palestinian Central Bureau of Statistics: the 2023 Rule of Law and Access to Justice Survey for bribery experience indicator 16.5.1. Survey results differ from administrative complaint and report records and do not measure the Commission’s performance.",
 
