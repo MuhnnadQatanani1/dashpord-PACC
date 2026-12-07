@@ -6,6 +6,7 @@
  */
 
 export const DATA_EN: Record<string, string> = {
+  "التكييفات القانونية": "Legal classifications",
   // ---- generic / axis labels ----
   المجموع: "Total",
   Total: "Total",
@@ -53,7 +54,7 @@ export const DATA_EN: Record<string, string> = {
   "عدم الاختصاص": "Lack of jurisdiction",
   "إحالة الى النائب العام": "Referred to the Public Prosecutor",
   "إحالة لنيابات أخرى لعدم اختصاص": "Referred to other prosecutions, lack of jurisdiction",
-  "إحالة لمحكمة مكافحة الفساد": "Referred to the Anti-Corruption Court",
+  "إحالة لمحكمة جرائم الفساد": "Referred to the Anti-Corruption Court",
   "ضم لملفات أخرى": "Merged with other files",
   "عدد المدانين": "Number of convicted",
 
@@ -62,10 +63,10 @@ export const DATA_EN: Record<string, string> = {
   "النائب العام": "Public Prosecutor",
   "منبثقة عن قضية أخرى": "Arising from another case",
   "واردة من جهات أخرى": "Received from other entities",
-  "المجموع القضايا الواردة": "Total cases received",
+  "مجموع القضايا الواردة": "Total cases received",
   ذكر: "Male",
   أنثى: "Female",
-  "المجموع المشتبه بهم": "Total suspects",
+  "مجموع المشتبه بهم": "Total suspects",
   "شخص معنوي": "Legal person",
   "المجموع أفراد": "Total individuals",
 

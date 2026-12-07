@@ -1,6 +1,7 @@
-import { createFileRoute, Outlet, Link } from "@tanstack/react-router";
+import { createFileRoute, Outlet, Link, useLocation } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
+import { ReportsEmptyState } from "@/components/reports/ReportsEmptyState";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/reports")({
@@ -28,15 +29,14 @@ const TABS: {
 
 function ReportsLayout() {
   const { t } = useLocale();
+  const isReportsHome = useLocation({
+    select: ({ pathname }) => pathname === "/reports" || pathname === "/reports/",
+  });
   return (
     <SiteLayout>
-      <PageHeader
-        eyebrow={t("reports.eyebrow")}
-        title={t("reports.title")}
-        description={t("reports.description")}
-      />
+      <PageHeader title={t("reports.title")} description={t("reports.description")} />
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 pb-6 lg:px-8">
-        <nav className="flex flex-wrap gap-2">
+        <nav aria-label={t("reports.title")} className="flex flex-wrap gap-2">
           {TABS.map((tab) => (
             <Link
               key={tab.to}
@@ -50,6 +50,11 @@ function ReportsLayout() {
           ))}
         </nav>
       </div>
+      {isReportsHome && (
+        <section className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+          <ReportsEmptyState />
+        </section>
+      )}
       <Outlet />
     </SiteLayout>
   );

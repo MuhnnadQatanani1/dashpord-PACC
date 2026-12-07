@@ -5,18 +5,6 @@ export type YearFilter = Set<number>;
 
 export const nf = (v: number | null | undefined) => (v == null ? "—" : v.toLocaleString("en-US"));
 
-/** Sum of a column over all years (year-row tables). */
-export function columnTotal(table: SubTable, col: number | string): number {
-  const idx = typeof col === "number" ? col : table.columns.indexOf(col);
-  const valid = table.data
-    .map((r) => (typeof r[idx] === "number" ? (r[idx] as number) : null))
-    .filter((v): v is number => v != null);
-  return valid.reduce((a, b) => a + b, 0);
-}
-
-/** Total complaints/reports across the period (879 + 587 + 670 + 787). */
-export const TOTAL_COMPLAINTS = 2923;
-
 /** Summary cards on the dashboard page, updated by the year filter. */
 export interface SummaryKpi {
   id: string;
@@ -81,301 +69,181 @@ export function getDashboardSummary(selected: YearFilter): SummaryKpi[] {
     {
       id: "legislations",
       value: nf(sumLegis),
-      label: "إجمالي التشريعات والبنود المعززة للوقاية",
-      labelEn: "Total legislations and provisions for prevention",
+      label: "التشريعات المُقرّة أو المُعدّلة لتعزيز النزاهة والشفافية والوقاية من الفساد",
+      labelEn: "Legislation enacted or amended on integrity, transparency, and prevention",
     },
     {
       id: "referred",
       value: nf(sumReferred),
-      label: "ملفات التحقيق الواردة لنيابة مكافحة الفساد",
+      label: "ملفات التحقيق الجزائي الواردة إلى نيابة مكافحة الفساد",
       labelEn: "Investigation files received by the Anti-Corruption Prosecution",
     },
     {
       id: "convicted",
       value: nf(sumConvicted),
-      label: "إجمالي المحكومين (المدانين) في محكمة مكافحة الفساد",
+      label: "إجمالي المدانين في محكمة مكافحة الفساد",
       labelEn: "Total convicted persons in the Anti-Corruption Court",
     },
     {
       id: "procedures",
       value: nf(sumProcedures),
-      label: "ملفات التحقيق المنجزة لنيابة مكافحة الفساد",
+      label: "ملفات التحقيق الجزائي المنجزة لدى نيابة مكافحة الفساد",
       labelEn: "Investigation files completed by the Anti-Corruption Prosecution",
     },
     {
       id: "defendants",
       value: nf(sumDefendants),
-      label: "المتهمون الأفراد المحالون لمحكمة مكافحة الفساد",
+      label: "المتهمون الأفراد المحالون إلى محكمة مكافحة الفساد",
       labelEn: "Defendants referred to the Anti-Corruption Court",
     },
     {
       id: "verdicts",
       value: nf(sumVerdicts),
-      label: "القضايا المفصولة بحكم من محكمة مكافحة الفساد",
+      label: "القضايا المفصولة بحكم في محكمة مكافحة الفساد",
       labelEn: "Cases adjudicated by the Anti-Corruption Court",
     },
   ];
 }
 
-/** Spotlight KPI numbers for the selected years. */
-export interface SpotlightKpi {
+interface SpotlightKpi {
   id: string;
   value: string;
-  unit: "%" | "ملف" | "فرد" | "شكاوى وبلاغات" | "مشتبه به" | "";
+  isPercent?: boolean;
   label: string;
   labelEn: string;
   hint?: string;
   hintEn?: string;
-  note?: string;
-  isRatio?: boolean;
+  basis?: { part: number; total: number };
 }
 
-function pct(part: number, whole: number): string {
-  if (!whole) return "0.0";
-  return ((part / whole) * 100).toFixed(1);
-}
+const FORGERY = "التزوير/إعطاء مصدقات كاذبة/استعمال سند مزور";
 
-/** Recompute spotlight cards for a specific set of years (default all four). */
 export function getSpotlight(selected: YearFilter): SpotlightKpi[] {
-  const yearArray: number[] = YEARS.filter((y) => selected.has(y) || selected.size === 0);
-  const all = selected.size === 0 || selected.size === YEARS.length;
-
-  const catByYear = (table: SubTable, rowName: string, year: number): number => {
-    const row = table.data.find((r) => String(r[0]) === rowName);
-    if (!row) return 0;
-    const idx = table.columns.slice(1).indexOf(String(year)) + 1;
-    const v = row[idx];
-    return typeof v === "number" ? v : 0;
+  const years = YEARS.filter((year) => selected.size === 0 || selected.has(year));
+  const counts = (row: SubTable["data"][number] | undefined, column: number) => {
+    const value = row?.[column];
+    return typeof value === "number" ? value : 0;
   };
-
-  const catYearTotal = (table: SubTable, year: number): number => {
-    if (!table.total_row) return 0;
-    const idx = table.columns.slice(1).indexOf(String(year)) + 1;
-    const v = table.total_row[idx];
-    return typeof v === "number" ? v : 0;
+  const yearTotal = (table: SubTable, column: number) =>
+    years.reduce(
+      (sum, year) =>
+        sum +
+        counts(
+          table.data.find((row) => row[0] === year),
+          column,
+        ),
+      0,
+    );
+  const categoryTotal = (table: SubTable, category: string) => {
+    const row = table.data.find(([label]) => label === category);
+    return years.reduce((sum, year) => sum + counts(row, table.columns.indexOf(String(year))), 0);
   };
+  const classificationTotal = (table: SubTable) =>
+    years.reduce(
+      (sum, year) => sum + counts(table.total_row, table.columns.indexOf(String(year))),
+      0,
+    );
 
-  const catSum = (table: SubTable, rowName: string): number => {
-    const row = table.data.find((r) => String(r[0]) === rowName);
-    if (!row) return 0;
-    if (all) {
-      return row
-        .slice(1, 5)
-        .map((v) => (typeof v === "number" ? v : 0))
-        .reduce((a, b) => a + b, 0);
-    }
-    return yearArray.reduce((s, y) => s + catByYear(table, rowName, y), 0);
-  };
+  const ratio = (part: number, total: number) => ({
+    value: total ? ((part / total) * 100).toFixed(1) : "—",
+    isPercent: true,
+    basis: { part, total },
+  });
 
-  const yrSum = (table: SubTable, year: number, colIdx: number): number => {
-    const row = table.data.find((r) => Number(r[0]) === year);
-    if (!row) return 0;
-    return typeof row[colIdx] === "number" ? (row[colIdx] as number) : 0;
-  };
-
-  const complaintsTotal = all
-    ? TOTAL_COMPLAINTS
-    : yearArray.reduce((s, y) => s + yrSum(dashboardData.complaintsBySource, y, 6), 0);
-
-  const femaleSum = all
-    ? 140
-    : yearArray.reduce((s, y) => s + yrSum(dashboardData.complaintsBySource, y, 2), 0);
-
-  const abuseSum = catSum(dashboardData.complaintsByCrimeQualification, "إساءة استعمال السلطة");
-  const abuseTotal = all ? TOTAL_COMPLAINTS : complaintsTotal;
-
-  const attendanceSum = catSum(
-    dashboardData.complaintsByReceiptMethod,
-    "الحضور الشخصي وتسليم باليد",
-  );
-  const electronicSum = catSum(
-    dashboardData.complaintsByReceiptMethod,
-    "الوسائل والتطبيقات الإلكترونية",
-  );
-
-  const forgeryInv = catSum(
-    dashboardData.investigationFilesReferredToProsecutionBySectorAndCrime.byCrime,
-    "التزوير/إعطاء مصدقات كاذبة/استعمال سند مزور",
-  );
-  const totalReferredByCrime = all
-    ? 319
-    : yearArray.reduce(
-        (sum, y) =>
-          sum +
-          catYearTotal(
-            dashboardData.investigationFilesReferredToProsecutionBySectorAndCrime.byCrime,
-            y,
-          ),
-        0,
-      );
-
-  const suspectsByYear = (year: number): number =>
-    yrSum(dashboardData.filesReferredToProsecutionBySource, year, 6) +
-    yrSum(dashboardData.filesReferredToProsecutionBySource, year, 7);
-  const suspects = yearArray.reduce((s, y) => s + suspectsByYear(y), 0);
-  const suspectsNote = yearArray.map((y) => `${y}: ${nf(suspectsByYear(y))}`).join(" · ");
-
-  const paccSrc = all
-    ? 165
-    : yearArray.reduce(
-        (s, y) => s + yrSum(dashboardData.filesReferredToProsecutionBySource, y, 1),
-        0,
-      );
-  const paccSrcTotal = all
-    ? 263
-    : yearArray.reduce(
-        (s, y) => s + yrSum(dashboardData.filesReferredToProsecutionBySource, y, 5),
-        0,
-      );
-
-  const toCourtMale = all
-    ? 283
-    : yearArray.reduce(
-        (s, y) => s + yrSum(dashboardData.defendantsReferredToCourtByGender, y, 1),
-        0,
-      );
-  const toCourtTotalAll = all
-    ? 310
-    : toCourtMale +
-      yearArray.reduce(
-        (s, y) => s + yrSum(dashboardData.defendantsReferredToCourtByGender, y, 2),
-        0,
-      );
-  const toCourtLegal = all
-    ? 3
-    : yearArray.reduce(
-        (s, y) => s + yrSum(dashboardData.defendantsReferredToCourtByGender, y, 4),
-        0,
-      );
-
-  const forgeryCourt = catSum(
-    dashboardData.prosecutionFilesReferredToCourtByCrime,
-    "التزوير/إعطاء مصدقات كاذبة/استعمال سند مزور",
-  );
-  const courtTotalReferred = all
-    ? 458
-    : yearArray.reduce(
-        (s, y) => s + catYearTotal(dashboardData.prosecutionFilesReferredToCourtByCrime, y),
-        0,
-      );
-
-  const convictionCount = all
-    ? 33
-    : yearArray.reduce((s, y) => s + yrSum(dashboardData.courtVerdictResults, y, 1), 0);
-  const verdictTotal = all
-    ? 69
-    : yearArray.reduce((s, y) => s + yrSum(dashboardData.courtVerdictResults, y, 5), 0);
+  const data = dashboardData;
+  const complaints = yearTotal(data.complaintsBySource, 6);
+  const referredOffenses = data.investigationFilesReferredToProsecutionBySectorAndCrime.byCrime;
+  const defendants = yearTotal(data.defendantsReferredToCourtByGender, 3);
 
   return [
     {
       id: "female-participation",
-      value: pct(femaleSum, complaintsTotal),
-      unit: "%",
-      label: "نسبة مشاركة الإناث ضمن الشكاوى والبلاغات الواردة إلى هيئة مكافحة الفساد",
+      ...ratio(yearTotal(data.complaintsBySource, 2), complaints),
+      label: "نسبة الشكاوى والبلاغات التي قدّمتها إناث إلى هيئة مكافحة الفساد",
       labelEn:
-        "Share of female complainants among complaints received by the Anti-Corruption Commission",
-      isRatio: true,
-      note: all
-        ? "أفراد-أنثى (140) من إجمالي 2923 شكاوى وبلاغات"
-        : `أنثى (${nf(femaleSum)}) من إجمالي ${nf(complaintsTotal)} شكاوى وبلاغات في السنوات المختارة`,
+        "Share of complaints and reports submitted by women to the Anti-Corruption Commission",
     },
     {
       id: "top-crime",
-      value: pct(abuseSum, abuseTotal),
-      unit: "%",
-      label: "من الشكاوى والبلاغات الواردة صُنّفت كإساءة استعمال للسلطة",
-      labelEn: "of complaints received classified as abuse of power",
-      hint: "«إساءة استعمال السلطة» تصنيف عام يشمل مختلف صور جرائم الفساد",
+      ...ratio(
+        categoryTotal(data.complaintsByCrimeQualification, "إساءة استعمال السلطة"),
+        complaints,
+      ),
+      label: "نسبة الشكاوى والبلاغات المصنّفة أولياً ضمن إساءة استعمال السلطة",
+      labelEn: "Share of complaints and reports initially classified as abuse of power",
+      hint: "«إساءة استعمال السلطة» تصنيف عام يشمل صوراً متعددة من جرائم الفساد.",
       hintEn: "Abuse of power is a broad classification covering multiple forms of corruption.",
-      isRatio: true,
-      note: all
-        ? "2256 من إجمالي 2923 - الأعلى تكراراً في السنوات الأربع"
-        : `${nf(abuseSum)} من ${nf(abuseTotal)} في السنوات المختارة`,
     },
     {
       id: "personal-attendance",
-      value: pct(attendanceSum, complaintsTotal),
-      unit: "%",
-      label: "من الشكاوى والبلاغات الواردة عن طريق الحضور الشخصي والتسليم باليد",
-      labelEn: "of complaints received by in-person attendance and hand delivery",
-      isRatio: true,
-      note: all ? "1086 شكوى من إجمالي 2923" : `${nf(attendanceSum)} من ${nf(complaintsTotal)}`,
+      ...ratio(
+        categoryTotal(data.complaintsByReceiptMethod, "الحضور الشخصي وتسليم باليد"),
+        complaints,
+      ),
+      label: "نسبة الشكاوى والبلاغات المقدّمة بالحضور الشخصي والتسليم باليد",
+      labelEn: "Share of complaints and reports submitted in person or delivered by hand",
     },
     {
       id: "electronic",
-      value: pct(electronicSum, complaintsTotal),
-      unit: "%",
-      label: "من الشكاوى والبلاغات الواردة عبر الوسائل والتطبيقات الإلكترونية",
-      labelEn: "of complaints received via electronic means and applications",
-      isRatio: true,
-      note: all ? "1634 شكوى من إجمالي 2923" : `${nf(electronicSum)} من ${nf(complaintsTotal)}`,
+      ...ratio(
+        categoryTotal(data.complaintsByReceiptMethod, "الوسائل والتطبيقات الإلكترونية"),
+        complaints,
+      ),
+      label: "نسبة الشكاوى والبلاغات المقدّمة عبر الوسائل والتطبيقات الإلكترونية",
+      labelEn: "Share of complaints and reports submitted through electronic channels",
     },
     {
       id: "forgery-files",
-      value: pct(forgeryInv, totalReferredByCrime),
-      unit: "%",
-      label: "من الملفات التحقيقية المحالة إلى نيابة مكافحة الفساد عن جريمة التزوير",
-      labelEn: "of investigation files referred to the Anti-Corruption Prosecution for forgery",
-      isRatio: true,
-      note: all
-        ? `${nf(forgeryInv)} من إجمالي ${nf(totalReferredByCrime)} ملفاً`
-        : `${nf(forgeryInv)} من ${nf(totalReferredByCrime)} في السنوات المختارة`,
+      ...ratio(categoryTotal(referredOffenses, FORGERY), classificationTotal(referredOffenses)),
+      label: "نسبة تكييفات التزوير في الملفات المحالة من الهيئة إلى نيابة جرائم الفساد",
+      labelEn:
+        "Share of forgery classifications in files referred by the Commission to the Anti-Corruption Prosecution",
+      hint: "قد يضمّ الملف التحقيقي الواحد أكثر من تكييف قانوني.",
+      hintEn: "One investigation file may contain several legal classifications.",
     },
     {
       id: "suspects",
-      value: nf(suspects),
-      unit: "",
-      label: "عدد المحالين من هيئة مكافحة الفساد لنيابة",
+      value: nf(yearTotal(data.suspectsReferredToProsecution, 3)),
+      label: "عدد المشتبه بهم المحالين من هيئة مكافحة الفساد إلى نيابة جرائم الفساد",
       labelEn:
-        "Number referred by the Anti-Corruption Commission to the Anti-Corruption Prosecution",
-      note: suspectsNote,
+        "Suspects referred by the Anti-Corruption Commission to the Anti-Corruption Prosecution",
     },
     {
       id: "pacc-source",
-      value: pct(paccSrc, paccSrcTotal),
-      unit: "%",
-      label: "من ملفات التحقيق الجزائي الواردة إلى نيابة مكافحة الفساد من هيئة مكافحة الفساد",
+      ...ratio(
+        yearTotal(data.filesReferredToProsecutionBySource, 1),
+        yearTotal(data.filesReferredToProsecutionBySource, 5),
+      ),
+      label: "نسبة ملفات التحقيق الجزائي الواردة من الهيئة إلى نيابة جرائم الفساد",
       labelEn:
-        "of criminal investigation files received by the Anti-Corruption Prosecution from the Anti-Corruption Commission",
-      isRatio: true,
-      note: all
-        ? `${nf(paccSrc)} من إجمالي ${nf(paccSrcTotal)} قضية واردة`
-        : `${nf(paccSrc)} من ${nf(paccSrcTotal)} في السنوات المختارة`,
+        "Share of criminal investigation files received by the Prosecution from the Commission",
     },
     {
       id: "to-court",
-      value: nf(toCourtTotalAll),
-      unit: "",
-      label: "عدد الأفراد المحالين إلى محكمة مكافحة الفساد",
-      labelEn: "Number of individuals referred to the Anti-Corruption Court",
-      note: `إضافة إلى ${nf(toCourtLegal)} أشخاص معنويين`,
+      value: nf(defendants),
+      label: "عدد المتهمين من الأشخاص الطبيعيين المحالين إلى محكمة جرائم الفساد",
+      labelEn: "Individual defendants referred to the Anti-Corruption Court",
     },
     {
       id: "court-top-crime",
-      value: pct(forgeryCourt, courtTotalReferred),
-      unit: "%",
-      label: "من الجرائم المحالة إلى محكمة مكافحة الفساد كيّفت على أنها تزوير",
-      labelEn: "of crimes referred to court classified as forgery",
-      isRatio: true,
-      note: `${nf(forgeryCourt)} من إجمالي ${nf(courtTotalReferred)} ملفاً محالاً للمحكمة`,
+      ...ratio(
+        categoryTotal(data.prosecutionFilesByIndictment, FORGERY),
+        classificationTotal(data.prosecutionFilesByIndictment),
+      ),
+      label: "نسبة تكييفات التزوير الواردة في قرارات الاتهام",
+      labelEn: "Share of forgery classifications recorded in indictments",
     },
     {
       id: "male-share",
-      value: pct(toCourtMale, toCourtTotalAll),
-      unit: "%",
-      label: "نسبة الذكور ضمن المتهمين المحالين إلى محكمة مكافحة الفساد",
-      labelEn: "Share of males among defendants referred to court",
-      isRatio: true,
-      note: `${nf(toCourtMale)} ذكراً من إجمالي ${nf(toCourtTotalAll)} أفراد`,
+      ...ratio(yearTotal(data.defendantsReferredToCourtByGender, 1), defendants),
+      label: "نسبة الذكور بين المتهمين من الأشخاص الطبيعيين المحالين إلى محكمة جرائم الفساد",
+      labelEn: "Share of men among individual defendants referred to the Anti-Corruption Court",
     },
     {
       id: "conviction-rate",
-      value: pct(convictionCount, verdictTotal),
-      unit: "%",
-      label: "نسبة الإدانات ضمن القضايا المفصولة بحكم في محكمة مكافحة الفساد",
-      labelEn: "Share of convictions among cases settled by verdict",
-      isRatio: true,
-      note: `${nf(convictionCount)} إدانة من إجمالي ${nf(verdictTotal)} قضية مفصولة`,
+      ...ratio(yearTotal(data.courtVerdictResults, 1), yearTotal(data.courtVerdictResults, 5)),
+      label: "نسبة أحكام الإدانة من القضايا المفصولة بحكم في محكمة جرائم الفساد",
+      labelEn: "Share of convictions among cases decided by judgment in the Anti-Corruption Court",
     },
   ];
 }

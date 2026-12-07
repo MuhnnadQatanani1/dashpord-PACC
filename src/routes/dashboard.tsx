@@ -1,8 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactElement } from "react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-import { YEARS } from "@/components/site/EnforcementCharts";
 import {
+  YEARS,
   LegislationsChart,
   ComplaintsBySourceChart,
   ComplaintsBySourcePeriodChart,
@@ -12,19 +12,18 @@ import {
   InvestigationFilesChart,
   CompletedComplaintsChart,
   FilesReferredBySourceChart,
-  CourtByCrimeChart,
+  ProsecutionIndictmentsChart,
   FilesCompletedByProcedureChart,
   DefendantsByGenderChart,
   CourtVerdictsChart,
   ConvictedCountChart,
 } from "@/components/site/EnforcementCharts";
-import { IndicatorSource } from "@/components/site/IndicatorSource";
 import { DataTable } from "@/components/site/DataTable";
 import { getDashboardSummary } from "@/lib/enforcement-kpis";
 import { dashboardData, type SubTable } from "@/data/dashboardData";
 import { getLocale, dictionaries, useLocale } from "@/i18n";
 import type { Dict } from "@/i18n/ar";
-import { Filter, Info, Lightbulb, Table2 } from "lucide-react";
+import { Filter, Info, Table2 } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
@@ -45,10 +44,7 @@ const ALL_YEARS = new Set<number>(YEARS) as YearFilter;
 
 interface IndicatorDef {
   id: number;
-  title: string;
   titleKey: keyof Dict;
-  subtitle: string;
-  kpi?: string;
   dataKey: string;
   Chart: (p: { selected: YearFilter }) => ReactElement;
   table: () => SubTable;
@@ -65,19 +61,14 @@ interface TableNote {
 const INDICATORS: IndicatorDef[] = [
   {
     id: 1,
-    title: "عدد التشريعات أو البنود المعززة للوقاية من الفساد",
     titleKey: "dash2.ind1T",
-    subtitle: "توزيعها حسب نوع التشريع عبر السنوات",
     dataKey: "legislations",
     Chart: LegislationsChart,
     table: () => dashboardData.legislations,
   },
   {
     id: 2,
-    title: "الشكاوى والبلاغات حسب مصدر التقديم",
     titleKey: "dash2.ind2T",
-    subtitle: "توزيع أفراد/مؤسسات/مجهول حسب السنة",
-    kpi: "إجمالي 2923",
     dataKey: "complaintsBySource",
     Chart: ComplaintsBySourceChart,
     table: () => dashboardData.complaintsBySource,
@@ -86,10 +77,7 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 13,
-    title: "الشكاوى والبلاغات حسب مصدر التقديم",
     titleKey: "dash2.ind13T",
-    subtitle: "نسبة كل مصدر من الإجمالي الكلي للفترة",
-    kpi: "إجمالي 2923",
     dataKey: "complaintsBySource",
     Chart: ComplaintsBySourcePeriodChart,
     table: () => dashboardData.complaintsBySource,
@@ -98,40 +86,28 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 3,
-    title: "الشكاوى والبلاغات حسب قطاع المشتكى عليه",
     titleKey: "dash2.ind3T",
-    subtitle: "أعمدة أفقية قابلة للفلترة بالسنة",
-    kpi: "إجمالي 2923",
     dataKey: "complaintsBySector",
     Chart: ComplaintsBySectorChart,
     table: () => dashboardData.complaintsBySector,
   },
   {
     id: 4,
-    title: "الشكاوى والبلاغات حسب طريقة الاستلام",
     titleKey: "dash2.ind4T",
-    subtitle: "توزيع طرق الاستلام حسب السنة",
-    kpi: "إجمالي 2923",
     dataKey: "complaintsByReceiptMethod",
     Chart: ComplaintsByReceiptMethodChart,
     table: () => dashboardData.complaintsByReceiptMethod,
   },
   {
     id: 14,
-    title: "الشكاوى والبلاغات حسب طريقة الاستلام",
     titleKey: "dash2.ind14T",
-    subtitle: "نسبة كل طريقة من الإجمالي الكلي للفترة",
-    kpi: "إجمالي 2923",
     dataKey: "complaintsByReceiptMethod",
     Chart: ComplaintsByReceiptMethodPeriodChart,
     table: () => dashboardData.complaintsByReceiptMethod,
   },
   {
     id: 5,
-    title: "الملفات التحقيقية لدى هيئة مكافحة الفساد حسب التكييف القانوني",
     titleKey: "dash2.ind5T",
-    subtitle: "مرتب تنازلياً حسب الحجم، مع فلتر سنة",
-    kpi: "إجمالي 1049",
     dataKey: "investigationFilesByQualification",
     Chart: InvestigationFilesChart,
     table: () => dashboardData.investigationFilesByQualification,
@@ -142,10 +118,7 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 6,
-    title: "عدد الشكاوى والبلاغات المنجزة لدى هيئة مكافحة الفساد",
     titleKey: "dash2.ind6T",
-    subtitle: "الإجمالي لدى هيئة مكافحة الفساد حسب النتيجة (حفظ / عدم اختصاص / إحالة)",
-    kpi: "إجمالي 2676",
     dataKey: "completedComplaints",
     Chart: CompletedComplaintsChart,
     table: () => dashboardData.completedComplaints.totalAtCommission,
@@ -166,10 +139,7 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 7,
-    title: "الملفات المحالة لنيابة مكافحة الفساد حسب المصدر",
     titleKey: "dash2.ind7T",
-    subtitle: "هيئة / النائب العام / منبثقة عن قضية / واردة من جهات أخرى",
-    kpi: "إجمالي 263 قضية",
     dataKey: "filesReferredToProsecutionBySource",
     Chart: FilesReferredBySourceChart,
     table: () => dashboardData.filesReferredToProsecutionBySource,
@@ -180,24 +150,20 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 8,
-    title: "ملفات نيابة مكافحة الفساد المحالة لمحكمة مكافحة الفساد حسب الجرم",
     titleKey: "dash2.ind8T",
-    subtitle: "أعمدة أفقية مع فلتر سنة (تُتجاهل القيم غير المتوفرة)",
-    kpi: "إجمالي 458",
     dataKey: "prosecutionFilesReferredToCourtByCrime",
-    Chart: CourtByCrimeChart,
-    table: () => dashboardData.prosecutionFilesReferredToCourtByCrime,
-    note: [{ label: "ملاحظة:", text: "قد تشمل ملفات تحقيقية مدورة من سنوات سابقة" }],
+    Chart: ProsecutionIndictmentsChart,
+    table: () => dashboardData.prosecutionFilesByIndictment,
+    note: [
+      { label: "", text: "تُحصي هذه البيانات التكييفات القانونية الواردة في قرارات الاتهام." },
+    ],
     noteEn: [
-      { label: "Note:", text: "May include investigation files carried over from previous years" },
+      { label: "", text: "These figures count legal classifications recorded in indictments." },
     ],
   },
   {
     id: 9,
-    title: "ملفات نيابة مكافحة الفساد المنجزة حسب الإجراء",
     titleKey: "dash2.ind9T",
-    subtitle: "إحالة لمحكمة مكافحة الفساد / حفظ / ضم / إحالة لنيابات أخرى",
-    kpi: "إجمالي 219",
     dataKey: "prosecutionFilesCompletedByProcedure",
     Chart: FilesCompletedByProcedureChart,
     table: () => dashboardData.prosecutionFilesCompletedByProcedure,
@@ -208,10 +174,7 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 10,
-    title: "المتهمون المحالون لمحكمة مكافحة الفساد حسب الجنس",
     titleKey: "dash2.ind10T",
-    subtitle: "أفراد ذكر / أنثى",
-    kpi: "إجمالي 310 أفراد",
     dataKey: "defendantsReferredToCourtByGender",
     Chart: DefendantsByGenderChart,
     table: () => dashboardData.defendantsReferredToCourtByGender,
@@ -226,10 +189,7 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 11,
-    title: "القضايا المفصولة بحكم حسب النتيجة",
     titleKey: "dash2.ind11T",
-    subtitle: "إدانة / براءة / عدم اختصاص / انقضاء الدعوى",
-    kpi: "إجمالي 69 قضية",
     dataKey: "courtVerdictResults",
     Chart: CourtVerdictsChart,
     table: () => dashboardData.courtVerdictResults,
@@ -238,10 +198,7 @@ const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 12,
-    title: "عدد المحكوم عليهم (المدانين) في محكمة مكافحة الفساد",
     titleKey: "dash2.ind12T",
-    subtitle: "تطور عدد المدانين حسب السنة",
-    kpi: "إجمالي 45 مداناً",
     dataKey: "courtVerdictResults-convicted",
     Chart: ConvictedCountChart,
     table: () => dashboardData.courtVerdictResults,
@@ -270,13 +227,19 @@ function YearFilterBar({
   const isAll = selected.size === YEARS.length;
   const { t } = useLocale();
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-border bg-card p-1.5 shadow-soft">
-      <span className="inline-flex items-center gap-1.5 px-2.5 text-[13px] font-semibold text-muted-foreground">
-        <Filter className="h-4 w-4 text-accent" /> {t("dash2.filterTitle")}
+    <div
+      role="group"
+      aria-label={t("dash2.filterTitle")}
+      className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-4 shadow-soft sm:gap-3 sm:p-5"
+    >
+      <span className="inline-flex w-full items-center gap-2 text-lg font-bold text-primary sm:w-auto sm:pe-3">
+        <Filter className="h-5 w-5 text-accent" aria-hidden="true" /> {t("dash2.filterTitle")}
       </span>
       <button
+        type="button"
+        aria-pressed={isAll}
         onClick={() => setSelected(ALL_YEARS)}
-        className={`rounded-md px-3 py-1.5 text-sm font-bold transition-colors ${
+        className={`focus-ring min-h-11 rounded-lg px-3 text-base font-bold tabular-nums transition-colors sm:px-4 ${
           isAll
             ? "bg-accent text-accent-foreground shadow-sm"
             : "bg-surface text-foreground/80 hover:bg-secondary"
@@ -287,8 +250,10 @@ function YearFilterBar({
       {YEARS.map((y) => (
         <button
           key={y}
+          type="button"
+          aria-pressed={selected.has(y)}
           onClick={() => toggle(y)}
-          className={`rounded-md px-3 py-1.5 text-sm font-bold transition-colors ${
+          className={`focus-ring min-h-11 rounded-lg px-3 text-base font-bold tabular-nums transition-colors sm:px-4 ${
             selected.has(y)
               ? "bg-accent text-accent-foreground shadow-sm"
               : "bg-surface text-foreground/80 hover:bg-secondary"
@@ -306,22 +271,24 @@ function SummaryCards({ selected }: { selected: YearFilter }) {
   const { t, locale, dir } = useLocale();
   return (
     <section className="mx-auto max-w-7xl px-4 lg:px-8">
-      <div className="kpi-row">
+      <div className="kpi-row gap-4 lg:gap-6">
         {items.map((k) => (
-          <div key={k.id} dir={dir} className="kpi">
-            <div className="lbl">{locale === "ar" ? k.label : k.labelEn}</div>
-            <div className="num" dir={dir}>
+          <div key={k.id} dir={dir} className="kpi flex flex-col justify-between gap-3 p-4 sm:p-6">
+            <div className="lbl mb-0 text-base leading-relaxed md:text-lg">
+              {locale === "ar" ? k.label : k.labelEn}
+            </div>
+            <div className="num text-3xl tabular-nums md:text-4xl" dir="ltr">
               {k.value}
             </div>
           </div>
         ))}
       </div>
-      <div className="note mt-3">
+      <div className="note mt-5">
         <Info className="note-icon" />
-        <p className="note-line">{t("dash2.carryOverNote")}</p>
+        <p className="note-line text-sm leading-relaxed sm:text-base">{t("dash2.carryOverNote")}</p>
       </div>
       {selected.size !== YEARS.length && (
-        <p className="mt-3 text-xs text-muted-foreground">
+        <p className="mt-4 text-sm text-muted-foreground sm:text-base">
           {t("dash2.summaryNote", { years: [...selected].sort().join("، ") })}
         </p>
       )}
@@ -334,44 +301,34 @@ function IndicatorCard({ ind, selected }: { ind: IndicatorDef; selected: YearFil
   const C = ind.Chart;
   const { t, locale } = useLocale();
   const notes = locale === "ar" ? (ind.note ?? []) : (ind.noteEn ?? ind.note ?? []);
-  const translateKpi = (kpi: string): string => {
-    if (locale === "ar") return kpi;
-    const n = kpi.replace(/[^0-9,.\s]/g, "").trim();
-    if (kpi.startsWith("المجموع الكلي")) return t("dash2.kpiTotal", { value: n });
-    if (kpi.includes("أفراد")) return t("dash2.kpiTotalPersons", { value: n });
-    if (kpi.includes("قضية")) return t("dash2.kpiTotalFiles", { value: n });
-    return t("dash2.kpiTotal", { value: n });
-  };
   return (
     <article
-      className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-soft transition-shadow hover:shadow-elevated"
-      id={`indicator-${ind.dataKey}`}
+      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-shadow hover:shadow-elevated"
+      id={`indicator-${ind.dataKey}${ind.id === 13 || ind.id === 14 ? "-period" : ""}`}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-2.5">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent text-xs font-bold text-accent-foreground">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-surface p-5 sm:p-6">
+        <div className="flex min-w-[min(100%,16rem)] flex-1 items-start gap-3">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-accent-foreground">
             {ind.id}
           </span>
-          <h3 className="text-sm font-bold leading-5 text-foreground">{t(ind.titleKey)}</h3>
+          <h3 className="text-lg font-bold leading-relaxed text-primary md:text-xl">
+            {t(ind.titleKey)}
+          </h3>
         </div>
         <div className="flex items-center gap-2">
-          {ind.kpi && (
-            <span className="hidden shrink-0 items-center gap-1 rounded-md bg-accent-soft px-2 py-1 text-xs font-bold text-foreground sm:inline-flex">
-              {translateKpi(ind.kpi)}
-            </span>
-          )}
           <button
+            type="button"
             onClick={() => setShowData((v) => !v)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-card px-2 py-1 text-xs font-semibold text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="focus-ring inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-semibold text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
             aria-expanded={showData}
           >
-            <Table2 className="h-3.5 w-3.5" />
+            <Table2 className="h-4 w-4" aria-hidden="true" />
             {showData ? t("dash2.hideData") : t("dash2.showData")}
           </button>
         </div>
       </div>
 
-      <div className="flex-1 bg-card p-4">
+      <div className="flex-1 bg-card p-5 sm:p-6">
         {showData ? (
           <DataTable table={ind.table()} />
         ) : (
@@ -381,13 +338,12 @@ function IndicatorCard({ ind, selected }: { ind: IndicatorDef; selected: YearFil
             </div>
           </div>
         )}
-        <IndicatorSource dataKey={ind.dataKey} years={selected} />
         {notes.length > 0 && (
-          <div className="note mt-3">
+          <div className="note mt-5">
             <Info className="note-icon" />
             <div>
               {notes.map((n, i) => (
-                <p key={i} className="note-line">
+                <p key={i} className="note-line text-sm leading-relaxed sm:text-base">
                   {n.label ? <strong>{n.label}</strong> : null}
                   {n.label ? " " : null}
                   {n.text}
@@ -407,39 +363,27 @@ function Dashboard() {
 
   return (
     <SiteLayout>
-      <PageHeader eyebrow={t("dash2.eyebrow")} title={t("dash2.title")} />
+      <PageHeader
+        eyebrow={t("dash2.eyebrow")}
+        title={t("dash2.title")}
+        description={t("dash2.desc")}
+      />
 
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 lg:px-8">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <YearFilterBar selected={selected} setSelected={setSelected} />
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/indicators"
-              className="inline-flex w-fit items-center gap-2 rounded-md gradient-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-soft transition-transform hover:-translate-y-0.5"
-            >
-              <Lightbulb className="h-4 w-4" /> {t("dash2.spotlight")}
-            </Link>
-            <span className="hidden items-center gap-1.5 rounded-md border border-border bg-card px-3 py-2 text-xs font-semibold text-muted-foreground md:inline-flex">
-              <Info className="h-3.5 w-3.5" /> {t("dash2.hoverHint")}
-            </span>
-          </div>
-        </div>
+      <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8 lg:py-10">
+        <YearFilterBar selected={selected} setSelected={setSelected} />
       </div>
 
-      <div className="pb-8 pt-2">
+      <div className="pb-12">
         <SummaryCards selected={selected} />
       </div>
 
       <section className="mx-auto max-w-7xl px-4 pb-20 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-bold text-primary">{t("dash2.sectionTitle")}</h2>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground">
-            <Info className="h-3.5 w-3.5" /> {t("dash2.hoverHint")}
-          </span>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
+        <h2 className="mb-8 text-3xl font-bold text-primary md:text-4xl">
+          {t("dash2.sectionTitle")}
+        </h2>
+        <div className="grid gap-7 xl:grid-cols-2 xl:gap-8">
           {INDICATORS.map((ind) => (
-            <IndicatorCard key={ind.dataKey} ind={ind} selected={selected} />
+            <IndicatorCard key={ind.id} ind={ind} selected={selected} />
           ))}
         </div>
       </section>

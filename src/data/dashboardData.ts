@@ -42,7 +42,7 @@ export interface DashboardData {
   investigationFilesByQualification: ColumnTable;
   completedComplaints: CompletedComplaints;
   filesReferredToProsecutionBySource: ColumnTable;
-  prosecutionFilesReferredToCourtByCrime: ColumnTable;
+  prosecutionFilesByIndictment: ColumnTable;
   prosecutionFilesCompletedByProcedure: ColumnTable;
   defendantsReferredToCourtByGender: ColumnTable;
   courtVerdictResults: ColumnTable;
@@ -52,7 +52,7 @@ export interface DashboardData {
 
 export const dashboardData: DashboardData = {
   legislations: {
-    title: "عدد التشريعات أو البنود المعززة للوقاية من الفساد",
+    title: "عدد التشريعات التي أُقرّت أو عُدّلت في مجالات النزاهة والشفافية والوقاية من الفساد",
     columns: [
       "السنة",
       "قانون/قرار بقانون",
@@ -62,12 +62,12 @@ export const dashboardData: DashboardData = {
       "المجموع",
     ],
     data: [
-      [2022, 11, 3, 12, 3, 29],
-      [2023, 12, 9, 24, 14, 59],
-      [2024, 16, 3, 6, 6, 31],
-      [2025, 22, 5, 21, 15, 63],
+      [2022, 15, 3, 21, 4, 43],
+      [2023, 12, 5, 10, 6, 33],
+      [2024, 10, 1, 5, 10, 26],
+      [2025, 21, 4, 11, 10, 46],
     ],
-    total_row: ["المجموع", 61, 20, 63, 38, 182],
+    total_row: ["المجموع", 58, 13, 47, 30, 148],
   },
   complaintsBySource: {
     title: "عدد الشكاوى والبلاغات الواردة حسب مصدر التقديم",
@@ -198,17 +198,17 @@ export const dashboardData: DashboardData = {
     },
   },
   filesReferredToProsecutionBySource: {
-    title: "عدد ملفات التحقيق الجزائي الواردة لنيابة مكافحة الفساد حسب المصدر وجنس المشتبه بهم",
+    title: "عدد ملفات التحقيق الجزائي الواردة لنيابة جرائم الفساد حسب المصدر وجنس المشتبه بهم",
     columns: [
       "السنة",
       "هيئة مكافحة الفساد",
       "النائب العام",
       "منبثقة عن قضية أخرى",
       "واردة من جهات أخرى",
-      "المجموع القضايا الواردة",
+      "مجموع القضايا الواردة",
       "ذكر",
       "أنثى",
-      "المجموع المشتبه بهم",
+      "مجموع المشتبه بهم",
     ],
     data: [
       [2022, 58, 29, 2, 2, 91, 132, 17, 149],
@@ -218,9 +218,9 @@ export const dashboardData: DashboardData = {
     ],
     total_row: ["المجموع", 165, 86, 10, 2, 263, 379, 48, 427],
   },
-  prosecutionFilesReferredToCourtByCrime: {
+  prosecutionFilesByIndictment: {
     title:
-      "ملفات التحقيق الجزائي المحالة من نيابة مكافحة الفساد لمحكمة مكافحة الفساد حسب الجرم المشتبه به",
+      "ملفات التحقيق الجزائي المنجزة لدى نيابة جرائم الفساد حسب التكييف القانوني في قرار الاتهام",
     columns: ["الجريمة", "2022", "2023", "2024", "2025"],
     data: [
       ["اساءة استعمال السلطة", 10, 10, 13, 33],
@@ -241,10 +241,10 @@ export const dashboardData: DashboardData = {
     total_row: ["المجموع", 155, 99, 80, 124],
   },
   prosecutionFilesCompletedByProcedure: {
-    title: "عدد ملفات التحقيق الجزائي المنجزة لنيابة مكافحة الفساد حسب الإجراء",
+    title: "عدد ملفات التحقيق الجزائي المنجزة لنيابة جرائم الفساد حسب الإجراء",
     columns: [
       "السنة",
-      "إحالة لمحكمة مكافحة الفساد",
+      "إحالة لمحكمة جرائم الفساد",
       "حفظ",
       "ضم لملفات أخرى",
       "إحالة الى نيابات أخرى لعدم اختصاص",
@@ -259,7 +259,7 @@ export const dashboardData: DashboardData = {
     total_row: ["المجموع", 139, 60, 5, 15, 219],
   },
   defendantsReferredToCourtByGender: {
-    title: "عدد المتهمين المحالين من نيابة مكافحة الفساد لمحكمة مكافحة الفساد حسب الجنس",
+    title: "عدد المتهمين المحالين من نيابة جرائم الفساد لمحكمة جرائم الفساد حسب الجنس",
     columns: ["السنة", "ذكر", "أنثى", "المجموع أفراد", "شخص معنوي"],
     data: [
       [2022, 59, 1, 60, 2],
@@ -270,7 +270,7 @@ export const dashboardData: DashboardData = {
     total_row: ["المجموع", 283, 27, 310, 3],
   },
   courtVerdictResults: {
-    title: "عدد القضايا المفصولة بحكم في محكمة مكافحة الفساد حسب النتيجة + عدد المدانين",
+    title: "عدد القضايا المفصولة بحكم في محكمة جرائم الفساد حسب النتيجة + عدد المدانين",
     columns: [
       "السنة",
       "إدانة",
@@ -289,7 +289,8 @@ export const dashboardData: DashboardData = {
     total_row: ["المجموع", 33, 29, 4, 3, 69, 45],
   },
   investigationFilesReferredToProsecutionBySectorAndCrime: {
-    title: "الملفات التحقيقية المحالة إلى النائب العام حسب القطاع وحسب الجرم المشتبه به",
+    title:
+      "الملفات التحقيقية المحالة من هيئة مكافحة الفساد إلى نيابة جرائم الفساد حسب القطاع والجرم",
     bySector: {
       columns: ["القطاع/الجهة", "2022", "2023", "2024", "2025"],
       data: [
@@ -329,15 +330,15 @@ export const dashboardData: DashboardData = {
     },
   },
   suspectsReferredToProsecution: {
-    title: "عدد المشتبه بهم المحالين من هيئة مكافحة الفساد إلى نيابة مكافحة الفساد",
+    title: "عدد المشتبه بهم المحالين من هيئة مكافحة الفساد إلى نيابة جرائم الفساد",
     columns: ["السنة", "ذكر", "أنثى", "المجموع"],
-    note: "أعداد الذكور والإناث من إجمالي المشتبه بهم المحالين من هيئة مكافحة الفساد إلى نيابة مكافحة الفساد.",
+    note: "يقتصر التوزيع حسب الجنس على عام 2025؛ تتوافر الإجماليات السنوية لجميع سنوات الرصد.",
     data: [
-      [2022, 132, 17, 149],
-      [2023, 88, 9, 97],
-      [2024, 80, 5, 85],
-      [2025, 79, 17, 96],
+      [2022, null, null, 93],
+      [2023, null, null, 58],
+      [2024, null, null, 68],
+      [2025, 63, 12, 75],
     ],
-    total_row: ["المجموع", 379, 48, 427],
+    total_row: ["المجموع", null, null, 294],
   },
 };

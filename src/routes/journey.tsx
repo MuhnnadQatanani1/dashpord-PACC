@@ -46,7 +46,7 @@ function Journey() {
                 >
                   <div className="flex flex-wrap items-baseline gap-3">
                     <div className="text-2xl font-black bg-gradient-to-l from-primary to-accent bg-clip-text text-transparent">
-                      {m.year}
+                      {d(m.year)}
                     </div>
                     <h3 className="text-lg font-bold text-primary">{d(m.title)}</h3>
                   </div>

@@ -2,9 +2,9 @@ import type { SubTable } from "@/data/dashboardData";
 import { useLocale } from "@/i18n";
 import { DATA_EN } from "@/lib/enforcement-data-en";
 
-const fmt = (v: number | string | null) => {
+const fmt = (v: number | string | null, column: string) => {
   if (v == null) return "—";
-  if (typeof v === "number") return v.toLocaleString("en-US");
+  if (typeof v === "number") return column === "السنة" ? String(v) : v.toLocaleString("en-US");
   return v;
 };
 
@@ -12,7 +12,7 @@ const isTotalRow = (row: Array<number | string | null>) =>
   typeof row[0] === "string" && (row[0] === "المجموع" || row[0] === "Total");
 
 /**
- * Renders a raw data table (columns + data + optional total row) in RTL.
+ * Renders a data table with headings, year-aware formatting, and an optional total row.
  * Used by the "عرض البيانات" toggle on each dashboard indicator card.
  */
 export function DataTable({ table }: { table: SubTable }) {
@@ -24,14 +24,15 @@ export function DataTable({ table }: { table: SubTable }) {
     <div className="w-full overflow-x-auto rounded-xl border border-card-border bg-card">
       <table
         dir={isRtl ? "rtl" : "ltr"}
-        className="w-full min-w-[520px] border-collapse text-[13px]"
+        className="w-full min-w-[520px] border-collapse text-sm leading-relaxed md:text-base"
       >
         <thead>
           <tr>
             {table.columns.map((c) => (
               <th
                 key={c}
-                className="whitespace-nowrap border border-table-border bg-navy px-3 py-2.5 text-xs font-semibold text-white"
+                scope="col"
+                className="whitespace-nowrap border border-table-border bg-navy px-4 py-3 text-sm font-semibold text-white"
               >
                 {tr(c)}
               </th>
@@ -49,12 +50,14 @@ export function DataTable({ table }: { table: SubTable }) {
               {table.columns.map((c, ci) => (
                 <td
                   key={c}
-                  className={`whitespace-nowrap border border-table-border px-3 py-2 ${
-                    ci === 0 ? "text-right font-semibold text-heading" : "text-center"
+                  className={`whitespace-nowrap border border-table-border px-4 py-3 ${
+                    ci === 0 ? "text-start font-semibold text-heading" : "text-center"
                   }`}
                 >
-                  <span dir={ci === 0 && !isRtl ? "ltr" : isRtl ? "rtl" : "ltr"}>
-                    {ci === 0 && typeof row[ci] === "string" ? tr(String(row[ci])) : fmt(row[ci])}
+                  <span dir={ci === 0 && typeof row[ci] === "string" ? "auto" : "ltr"}>
+                    {ci === 0 && typeof row[ci] === "string"
+                      ? tr(String(row[ci]))
+                      : fmt(row[ci], c)}
                   </span>
                 </td>
               ))}
@@ -65,14 +68,14 @@ export function DataTable({ table }: { table: SubTable }) {
               {table.columns.map((c, ci) => (
                 <td
                   key={c}
-                  className={`whitespace-nowrap border border-table-border px-3 py-2.5 text-heading ${
-                    ci === 0 ? "text-right" : "text-center"
+                  className={`whitespace-nowrap border border-table-border px-4 py-3 text-heading ${
+                    ci === 0 ? "text-start" : "text-center"
                   }`}
                 >
-                  <span dir={ci === 0 ? "ltr" : "ltr"}>
+                  <span dir={ci === 0 ? "auto" : "ltr"}>
                     {ci === 0 && typeof table.total_row![ci] === "string"
                       ? tr(String(table.total_row![ci]))
-                      : fmt(table.total_row![ci])}
+                      : fmt(table.total_row![ci], c)}
                   </span>
                 </td>
               ))}

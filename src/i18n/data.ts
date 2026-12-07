@@ -87,30 +87,20 @@ export const dataEn: Record<string, string> = {
   "اتحادات ونقابات": "Unions and syndicates",
 
   // Journey milestones
-  "الفكرة والتأسيس": "Concept and founding",
-  "نضوج فكرة الانتقال من قياس مدركات الفساد إلى قياس مؤشراته الفعلية بالاعتماد على البيانات الرسمية.":
-    "Maturing the idea of moving from measuring corruption perceptions to measuring its actual indicators based on official data.",
-  "الاستراتيجية الوطنية": "National strategy",
-  "اعتماد الاستراتيجية الوطنية عبر القطاعية لتعزيز النزاهة ومكافحة الفساد التي حدّدت المرصد كأحد أعمدتها.":
-    "Adoption of the cross-sectoral national strategy to promote integrity and combat corruption, which identified the Observatory as one of its pillars.",
-  "إطلاق التقرير العلني الأول": "Launch of the first public report",
-  "أطلقت هيئة مكافحة الفساد التقرير العلني الأول للمرصد الوطني لمؤشرات النزاهة ومكافحة الفساد بحضور رسمي واسع.":
-    "The Anti-Corruption Commission launched the first public report of the National Observatory for Integrity and Anti-Corruption Indicators with wide official attendance.",
-  "ترسيخ منظومة البيانات": "Consolidating the data system",
-  "تسجيل 234 ملفاً تحقيقياً و879 شكوى وبلاغاً؛ اعتماد الجداول الإحصائية الموحّدة لأول مرة.":
-    "Recording 234 investigation files and 879 complaints; unified statistical tables adopted for the first time.",
-  "توسيع منظومة المؤشرات": "Expanding the indicator system",
-  "إضافة مؤشرات جديدة تشمل جرائم الفساد حسب التكييف الأولي، والشكاوى والبلاغات حسب مصدر التقديم ودرجة المشتكى عليه.":
-    "Adding new indicators covering corruption crimes by preliminary classification, and complaints by submission source and defendant rank.",
-  "التدقيق ومعالجة الفجوات": "Auditing and addressing gaps",
-  "توحيد قائمة المقياس وتوثيق التحفظات على أرقام محددة وتصحيحها ضمن نسخ محدَّثة، ورصد بيانات غزة الاستثنائية.":
-    "Standardizing the measurement list, documenting reservations on specific figures and correcting them in updated versions, and monitoring exceptional Gaza data.",
-  "قفزة الأحكام القضائية": "A leap in judicial verdicts",
-  "بلوغ 26 قضية مفصولة بحكم (×2 مقارنة بـ 2024) و95.6% استيفاء لإقرارات الذمة المالية.":
-    "Reaching 26 cases concluded with a verdict (×2 compared to 2024) and 95.6% completion of financial disclosure declarations.",
-  "خارطة الطريق المستقبلية": "Future roadmap",
-  "تطوير المرصد التفاعلي الرقمي، ربط البيانات مع الجهات الشريكة، ونشر بيانات مفتوحة بصيغ قابلة للتحليل الآلي.":
-    "Developing the interactive digital observatory, linking data with partner entities, and publishing open data in machine-readable formats.",
+  "16 أكتوبر 2022": "16 October 2022",
+  "المرحلة المقبلة": "Next phase",
+  "إدراج المرصد في الهيكل التنظيمي": "Establishing the Observatory within the Commission",
+  "أُدرج المرصد دائرةً في الهيكل التنظيمي لهيئة مكافحة الفساد.":
+    "The Observatory became a department within the Anti-Corruption Commission.",
+  "اعتماد خطة عمل المرصد": "Adoption of the Observatory’s work plan",
+  "اعتمدت الهيئة خطة عمل المرصد لرصد مؤشرات إنفاذ القانون وتحليلها ومقارنتها عبر الزمن.":
+    "The Commission adopted the Observatory’s plan to monitor and analyze law enforcement indicators and compare them over time.",
+  "الفترة المرجعية للإصدار الأول": "Reporting period of the first edition",
+  "جمع الإصدار الأول البيانات الرسمية المتاحة عن عشرة محاور لإنفاذ القانون، ووثّق الفجوات التي تحدّ من المقارنة.":
+    "The first edition compiled available official data across ten law enforcement themes and documented gaps that limit comparison.",
+  "استكمال منظومة القياس": "Developing the measurement framework",
+  "حدّد التقرير أولويات التطوير، ومنها توحيد تعريفات البيانات وتحسين قابليتها للمقارنة واستكمال منهجية القياس.":
+    "The report identifies priorities including harmonizing data definitions, improving comparability, and completing the measurement methodology.",
 
   // Data quality
   "يناير 2026": "January 2026",
