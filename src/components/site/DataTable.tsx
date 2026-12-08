@@ -24,7 +24,7 @@ export function DataTable({ table }: { table: SubTable }) {
     <div className="w-full overflow-x-auto rounded-xl border border-card-border bg-card">
       <table
         dir={isRtl ? "rtl" : "ltr"}
-        className="w-full min-w-[520px] border-collapse text-sm leading-relaxed md:text-base"
+        className="w-full min-w-[520px] border-collapse text-sm leading-relaxed print:min-w-0 print:text-xs md:text-base"
       >
         <thead>
           <tr>
@@ -32,7 +32,7 @@ export function DataTable({ table }: { table: SubTable }) {
               <th
                 key={c}
                 scope="col"
-                className="border border-table-border bg-navy px-4 py-3 text-sm font-semibold text-white"
+                className="border border-table-border bg-navy px-4 py-3 text-sm font-semibold text-white print:px-2 print:py-2 print:text-xs"
               >
                 {locale === "en" ? (table.englishColumnLabels?.[c] ?? tr(c)) : c}
               </th>
@@ -50,7 +50,7 @@ export function DataTable({ table }: { table: SubTable }) {
               {table.columns.map((c, ci) => (
                 <td
                   key={c}
-                  className={`border border-table-border px-4 py-3 ${
+                  className={`border border-table-border px-4 py-3 print:px-2 print:py-2 ${
                     ci === 0
                       ? "text-start font-semibold text-heading"
                       : "whitespace-nowrap text-center"
@@ -70,7 +70,7 @@ export function DataTable({ table }: { table: SubTable }) {
               {table.columns.map((c, ci) => (
                 <td
                   key={c}
-                  className={`whitespace-nowrap border border-table-border px-4 py-3 text-heading ${
+                  className={`whitespace-nowrap border border-table-border px-4 py-3 text-heading print:px-2 print:py-2 ${
                     ci === 0 ? "text-start" : "text-center"
                   }`}
                 >
