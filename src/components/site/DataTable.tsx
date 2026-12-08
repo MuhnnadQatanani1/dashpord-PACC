@@ -32,9 +32,9 @@ export function DataTable({ table }: { table: SubTable }) {
               <th
                 key={c}
                 scope="col"
-                className="whitespace-nowrap border border-table-border bg-navy px-4 py-3 text-sm font-semibold text-white"
+                className="border border-table-border bg-navy px-4 py-3 text-sm font-semibold text-white"
               >
-                {tr(c)}
+                {locale === "en" ? (table.englishColumnLabels?.[c] ?? tr(c)) : c}
               </th>
             ))}
           </tr>
@@ -50,8 +50,10 @@ export function DataTable({ table }: { table: SubTable }) {
               {table.columns.map((c, ci) => (
                 <td
                   key={c}
-                  className={`whitespace-nowrap border border-table-border px-4 py-3 ${
-                    ci === 0 ? "text-start font-semibold text-heading" : "text-center"
+                  className={`border border-table-border px-4 py-3 ${
+                    ci === 0
+                      ? "text-start font-semibold text-heading"
+                      : "whitespace-nowrap text-center"
                   }`}
                 >
                   <span dir={ci === 0 && typeof row[ci] === "string" ? "auto" : "ltr"}>

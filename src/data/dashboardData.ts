@@ -9,6 +9,7 @@ export interface ColumnTable {
 
 export interface SubTable {
   columns: string[];
+  englishColumnLabels?: Record<string, string>;
   data: Row[];
   total_row?: Row;
 }
@@ -189,6 +190,7 @@ export const dashboardData: DashboardData = {
     },
     totalAtCommission: {
       columns: ["السنة", "حفظ", "عدم الاختصاص", "إحالة الى النائب العام", "المجموع"],
+      englishColumnLabels: { حفظ: "Preserve" },
       data: [
         [2022, 537, 141, 102, 780],
         [2023, 499, 139, 41, 679],
