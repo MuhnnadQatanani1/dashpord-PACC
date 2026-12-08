@@ -714,12 +714,10 @@ export const en: Dict = {
   "ind.eyebrow": "Numbers under the Spotlight",
   "ind.title": "Figures and Ratios in Focus",
   "ind.desc":
-    "Selected indicators from the Observatory’s 2022–2025 report. Choose one or more years to explore the figures and how the percentages were calculated.",
+    "Selected indicators from the Observatory’s 2022–2025 report. Choose one or more years to explore the figures and percentages.",
   "ind.yearLabel": "Reporting years",
   "ind.allYears": "All years",
   "ind.filterNote": "Reporting years shown: {years}",
   "ind.sectionTitle": "Numbers in the Spotlight",
-  "ind.calculation": "How this percentage was calculated",
-  "ind.calculationBasis": "{part} out of {total} across the reporting years shown.",
   "ind.backToDashboard": "Return to the data dashboard",
 };

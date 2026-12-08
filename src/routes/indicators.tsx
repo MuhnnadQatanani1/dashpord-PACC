@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { YEARS } from "@/components/site/EnforcementCharts";
-import { getSpotlight, nf, type YearFilter } from "@/lib/enforcement-kpis";
+import { getSpotlight, type YearFilter } from "@/lib/enforcement-kpis";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { Filter } from "lucide-react";
 
@@ -121,19 +121,6 @@ function Indicators() {
                   {locale === "ar" ? k.label : k.labelEn}
                 </h2>
                 {hint && <p className="mt-2 text-sm leading-6 text-muted-foreground">{hint}</p>}
-                {k.basis && (
-                  <details className="mt-auto pt-4 text-sm leading-6 text-muted-foreground">
-                    <summary className="focus-ring cursor-pointer rounded text-primary">
-                      {t("ind.calculation")}
-                    </summary>
-                    <p className="mt-1">
-                      {t("ind.calculationBasis", {
-                        part: nf(k.basis.part),
-                        total: nf(k.basis.total),
-                      })}
-                    </p>
-                  </details>
-                )}
               </article>
             );
           })}

@@ -113,7 +113,6 @@ interface SpotlightKpi {
   labelEn: string;
   hint?: string;
   hintEn?: string;
-  basis?: { part: number; total: number };
 }
 
 const FORGERY = "التزوير/إعطاء مصدقات كاذبة/استعمال سند مزور";
@@ -147,7 +146,6 @@ export function getSpotlight(selected: YearFilter): SpotlightKpi[] {
   const ratio = (part: number, total: number) => ({
     value: total ? ((part / total) * 100).toFixed(1) : "—",
     isPercent: true,
-    basis: { part, total },
   });
 
   const data = dashboardData;
