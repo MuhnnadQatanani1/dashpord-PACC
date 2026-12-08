@@ -15,6 +15,7 @@ import {
   type TooltipProps,
 } from "recharts";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { dashboardData, type SubTable } from "@/data/dashboardData";
 import { useLocale } from "@/i18n";
 import { DATA_EN } from "@/lib/enforcement-data-en";
@@ -83,6 +84,24 @@ function ChartBox({
 }) {
   const { ref, width } = useContainerWidth<HTMLDivElement>();
   const [entered, setEntered] = useState(false);
+  const [printWidth, setPrintWidth] = useState<number | null>(null);
+
+  useEffect(() => {
+    const beforePrint = () => {
+      const available = ref.current?.clientWidth ?? 0;
+      if (available > 0) {
+        // Render off-screen charts before the browser snapshots the page for printing.
+        flushSync(() => setPrintWidth(Math.min(available, 560)));
+      }
+    };
+    const afterPrint = () => setPrintWidth(null);
+    window.addEventListener("beforeprint", beforePrint);
+    window.addEventListener("afterprint", afterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", beforePrint);
+      window.removeEventListener("afterprint", afterPrint);
+    };
+  }, [ref]);
 
   useEffect(() => {
     const element = ref.current;
@@ -105,13 +124,15 @@ function ChartBox({
     return () => observer.disconnect();
   }, [ref]);
 
+  const chartWidth = printWidth ?? width;
   return (
     <div ref={ref} dir="ltr" className="w-full overflow-x-auto" style={{ minHeight: h }}>
-      {entered && width > 0 && (
-        <div style={{ width, height: h }}>
+      {(entered || printWidth !== null) && chartWidth > 0 && (
+        <div className="print:mx-auto" style={{ width: chartWidth, height: h }}>
           {children(
-            width,
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            chartWidth,
+            printWidth === null &&
+              !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
               !document.documentElement.hasAttribute("data-aa-motion"),
           )}
         </div>
@@ -148,16 +169,6 @@ function sumValid(values: Array<number | null | undefined>): number {
 }
 
 // generic builders ----------------------------------------------------------
-
-function LegendBlock({ items, format }: { items: string[]; format: (s: string) => string }) {
-  return (
-    <Legend
-      {...LEGEND}
-      wrapperStyle={{ fontSize: 13, paddingTop: 12 }}
-      formatter={(value: string) => format(String(value))}
-    />
-  );
-}
 
 /** rows: [{year, catA, catB, ...}] -> stacked bar */
 function StackedRows({
@@ -271,7 +282,7 @@ function LineRows({
           data={rows}
           width={w}
           height={height}
-          margin={{ top: 12, right: 8, left: 0, bottom: 8 }}
+          margin={{ top: 12, right: 8, left: 18, bottom: 8 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-color)" vertical={false} />
           <XAxis dataKey="year" tick={AXIS} interval={0} {...AXIS_STYLE} />
@@ -462,7 +473,11 @@ function DonutSlices({ slices }: { slices: { name: string; value: number }[] }) 
               );
             }}
           />
-          <LegendBlock items={slices.map((s) => tr(s.name))} format={tr} />
+          <Legend
+            {...LEGEND}
+            wrapperStyle={{ fontSize: 13, paddingTop: 12 }}
+            formatter={(value: string) => tr(String(value))}
+          />
         </PieChart>
       )}
     </ChartBox>

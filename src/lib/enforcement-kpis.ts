@@ -217,12 +217,6 @@ export function getSpotlight(selected: YearFilter): SpotlightKpi[] {
         "Share of criminal investigation files received by the Prosecution from the Commission",
     },
     {
-      id: "to-court",
-      value: nf(defendants),
-      label: "عدد المتهمين من الأشخاص الطبيعيين المحالين إلى محكمة جرائم الفساد",
-      labelEn: "Individual defendants referred to the Anti-Corruption Court",
-    },
-    {
       id: "court-top-crime",
       ...ratio(
         categoryTotal(data.prosecutionFilesByIndictment, FORGERY),

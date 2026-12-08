@@ -40,7 +40,7 @@ function YearFilterBar({
     <div
       role="group"
       aria-label={t("ind.yearLabel")}
-      className="mx-auto mt-6 flex max-w-7xl flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3 shadow-soft px-4 lg:px-8"
+      className="mx-auto mt-6 flex max-w-7xl flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3 shadow-soft px-4 print:hidden lg:px-8"
     >
       <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
         <Filter className="h-4 w-4" /> {t("ind.yearLabel")}
@@ -93,8 +93,8 @@ function Indicators() {
         {t("ind.filterNote", { years: [...selected].sort().join(locale === "ar" ? "، " : ", ") })}
       </p>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
-        <div className="mb-6 flex justify-end">
+      <section className="mx-auto max-w-7xl px-4 py-10 print:px-0 print:py-4 lg:px-8">
+        <div className="mb-6 flex justify-end print:hidden">
           <Link
             to="/dashboard"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
@@ -109,12 +109,12 @@ function Indicators() {
               <article
                 key={k.id}
                 dir={dir}
-                className="glow-card flex flex-col rounded-xl border border-border bg-card p-6 shadow-soft transition-shadow hover:shadow-elevated"
+                className="glow-card flex flex-col rounded-xl border border-border bg-card p-6 shadow-soft transition-shadow hover:shadow-elevated print:p-4"
               >
-                <p className="text-5xl font-extrabold tabular-nums tracking-tight text-gold-ink">
-                  <bdi>
-                    {k.value}
-                    {k.isPercent && k.value !== "—" ? "%" : ""}
+                <p className="text-5xl font-extrabold tabular-nums tracking-tight text-gold-ink print:text-3xl">
+                  <bdi dir={dir}>
+                    <bdi dir="ltr">{k.value}</bdi>
+                    {k.isPercent && k.value !== "—" ? (locale === "ar" ? "٪" : "%") : ""}
                   </bdi>
                 </p>
                 <h2 className="mt-4 text-base font-bold leading-7 text-heading">

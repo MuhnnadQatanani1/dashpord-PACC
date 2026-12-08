@@ -52,7 +52,7 @@ function Home() {
       <section className="cover relative isolate overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-dots opacity-60" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 text-start lg:grid-cols-2 lg:px-8 lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 text-start print:grid-cols-2 print:gap-6 print:py-8 lg:grid-cols-2 lg:px-8 lg:py-28">
           <div className="reveal">
             <div className="badge mb-6 inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -161,7 +161,7 @@ function Home() {
               <Link
                 key={c.to}
                 to={c.to}
-                className="focus-ring group rounded-xl border border-card-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-gold hover:shadow-elevated"
+                className="focus-ring group rounded-xl border border-card-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-gold hover:shadow-elevated print:break-inside-avoid"
               >
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent ring-1 ring-inset ring-gold/30">
                   <c.icon className="h-5 w-5" />

@@ -303,10 +303,10 @@ function IndicatorCard({ ind, selected }: { ind: IndicatorDef; selected: YearFil
   const notes = locale === "ar" ? (ind.note ?? []) : (ind.noteEn ?? ind.note ?? []);
   return (
     <article
-      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-shadow hover:shadow-elevated"
+      className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-shadow hover:shadow-elevated print:break-inside-avoid"
       id={`indicator-${ind.dataKey}${ind.id === 13 || ind.id === 14 ? "-period" : ""}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-surface p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-surface p-5 print:p-3 sm:p-6">
         <div className="flex min-w-[min(100%,16rem)] flex-1 items-start gap-3">
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-accent-foreground">
             {ind.id}
@@ -315,7 +315,7 @@ function IndicatorCard({ ind, selected }: { ind: IndicatorDef; selected: YearFil
             {t(ind.titleKey)}
           </h3>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 print:hidden">
           <button
             type="button"
             onClick={() => setShowData((v) => !v)}
@@ -328,7 +328,7 @@ function IndicatorCard({ ind, selected }: { ind: IndicatorDef; selected: YearFil
         </div>
       </div>
 
-      <div className="flex-1 bg-card p-5 sm:p-6">
+      <div className="flex-1 bg-card p-5 print:p-3 sm:p-6">
         {showData ? (
           <DataTable table={ind.table()} />
         ) : (
@@ -377,11 +377,11 @@ function Dashboard() {
         <SummaryCards selected={selected} />
       </div>
 
-      <section className="mx-auto max-w-7xl px-4 pb-20 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-20 print:pb-0 lg:px-8">
         <h2 className="mb-8 text-3xl font-bold text-primary md:text-4xl">
           {t("dash2.sectionTitle")}
         </h2>
-        <div className="grid gap-7 xl:grid-cols-2 xl:gap-8">
+        <div className="grid gap-7 print:gap-4 xl:grid-cols-2 xl:gap-8">
           {INDICATORS.map((ind) => (
             <IndicatorCard key={ind.id} ind={ind} selected={selected} />
           ))}
