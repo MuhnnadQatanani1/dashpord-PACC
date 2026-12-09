@@ -23,7 +23,7 @@ export function LatestReportsSection() {
   const { data: reports, isLoading } = useQuery({
     queryKey: ["home-latest-reports"],
     queryFn: async () => {
-      const list = await getReports({ data: {} });
+      const list = await getReports({ data: undefined });
       return [...list]
         .sort((a, b) => (b.publish_date || "").localeCompare(a.publish_date || ""))
         .slice(0, 3);

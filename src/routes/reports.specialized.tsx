@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Microscope } from "lucide-react";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
-import { ReportsEmptyState } from "@/components/reports/ReportsEmptyState";
+import { PublicReportsList } from "@/components/reports/PublicReportsList";
 
 export const Route = createFileRoute("/reports/specialized")({
   component: SpecializedReport,
@@ -29,7 +29,7 @@ function SpecializedReport() {
           {t("reports.descSpecialized")}
         </p>
       </div>
-      <ReportsEmptyState />
+      <PublicReportsList category="specialized" />
     </section>
   );
 }

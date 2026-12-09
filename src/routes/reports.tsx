@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, Link, useLocation } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
-import { ReportsEmptyState } from "@/components/reports/ReportsEmptyState";
+import { PublicReportsList } from "@/components/reports/PublicReportsList";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/reports")({
@@ -52,7 +52,7 @@ function ReportsLayout() {
       </div>
       {isReportsHome && (
         <section className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
-          <ReportsEmptyState />
+          <PublicReportsList />
         </section>
       )}
       <Outlet />

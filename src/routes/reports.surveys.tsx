@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
-import { ReportsEmptyState } from "@/components/reports/ReportsEmptyState";
+import { PublicReportsList } from "@/components/reports/PublicReportsList";
 
 export const Route = createFileRoute("/reports/surveys")({
   component: SurveysReport,
@@ -27,7 +27,7 @@ function SurveysReport() {
         </div>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">{t("reports.descSurveys")}</p>
       </div>
-      <ReportsEmptyState />
+      <PublicReportsList category="surveys" />
     </section>
   );
 }

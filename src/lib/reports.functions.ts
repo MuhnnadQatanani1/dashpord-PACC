@@ -39,8 +39,18 @@ function normalizeReportRow(row: Record<string, unknown>): ReportItem {
       row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at ?? ""),
     updated_at:
       row.updated_at instanceof Date ? row.updated_at.toISOString() : String(row.updated_at ?? ""),
-  } as ReportItem;
+  } as unknown as ReportItem;
 }
+
+export const getReports = createServerFn({ method: "GET" }).handler(async () => {
+  const sql = (await import("mssql")).default;
+  const { getPool } = await import("./db.server");
+  const pool = await getPool();
+  const result = await pool
+    .request()
+    .query("SELECT * FROM reports WHERE is_published = 1 ORDER BY publish_date DESC, created_at DESC");
+  return (result.recordset as Record<string, unknown>[]).map(normalizeReportRow);
+});
 
 export const getAdminReports = createServerFn({ method: "GET" }).handler(async () => {
   await requireAdmin();
@@ -145,14 +155,17 @@ export const getReportById = createServerFn({ method: "GET" })
   .validator((d: { id: string }) => d)
   .handler(async ({ data }) => {
     const admin = await getCurrentAdmin().catch(() => null);
-    if (!admin) return null;
     const sql = (await import("mssql")).default;
     const { getPool } = await import("./db.server");
     const pool = await getPool();
     const result = await pool
       .request()
       .input("id", sql.Int, Number(data.id))
-      .query("SELECT * FROM reports WHERE id = @id");
+      .query(
+        admin
+          ? "SELECT * FROM reports WHERE id = @id"
+          : "SELECT * FROM reports WHERE id = @id AND is_published = 1",
+      );
     const row = result.recordset[0] as Record<string, unknown> | undefined;
     if (!row) return null;
     return normalizeReportRow(row);
@@ -162,14 +175,17 @@ export const getReportFile = createServerFn({ method: "GET" })
   .validator((d: { id: string }) => d)
   .handler(async ({ data }) => {
     const admin = await getCurrentAdmin().catch(() => null);
-    if (!admin) return null;
     const sql = (await import("mssql")).default;
     const { getPool } = await import("./db.server");
     const pool = await getPool();
     const result = await pool
       .request()
       .input("id", sql.Int, Number(data.id))
-      .query("SELECT file_data, file_mime, original_filename FROM reports WHERE id = @id");
+      .query(
+        admin
+          ? "SELECT file_data, file_mime, original_filename FROM reports WHERE id = @id"
+          : "SELECT file_data, file_mime, original_filename FROM reports WHERE id = @id AND is_published = 1",
+      );
     const row = result.recordset[0] as Record<string, unknown> | undefined;
     if (!row || !row.file_data) return null;
     const buf = row.file_data as Buffer;

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Globe2 } from "lucide-react";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
-import { ReportsEmptyState } from "@/components/reports/ReportsEmptyState";
+import { PublicReportsList } from "@/components/reports/PublicReportsList";
 
 export const Route = createFileRoute("/reports/international")({
   component: InternationalReport,
@@ -29,7 +29,7 @@ function InternationalReport() {
           {t("reports.descInternational")}
         </p>
       </div>
-      <ReportsEmptyState />
+      <PublicReportsList category="international" />
     </section>
   );
 }
