@@ -5,6 +5,7 @@ import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { exportPrintDoc } from "@/lib/export-pdf";
 import {
   BookOpenText,
+  ChevronDown,
   FileDown,
   Fingerprint,
   Gavel,
@@ -39,6 +40,7 @@ type Concept = {
 
 type ConceptCategory = {
   id: string;
+  icon: LucideIcon;
   title: string;
   concepts: Concept[];
 };
@@ -46,6 +48,7 @@ type ConceptCategory = {
 const CONCEPT_CATEGORIES: ConceptCategory[] = [
   {
     id: "general",
+    icon: BookOpenText,
     title: "أولاً: مفاهيم ومصطلحات عامة",
     concepts: [
       {
@@ -111,6 +114,7 @@ const CONCEPT_CATEGORIES: ConceptCategory[] = [
   },
   {
     id: "corruption-crimes",
+    icon: Gavel,
     title: "ثانياً - تعريف جرائم الفساد",
     concepts: [
       {
@@ -195,6 +199,7 @@ const CONCEPT_CATEGORIES: ConceptCategory[] = [
   },
   {
     id: "witness-protection",
+    icon: ShieldCheck,
     title: "ثالثاً: المفاهيم والمصطلحات المتعلقة بحماية الشهود والمبلغين",
     concepts: [
       {
@@ -213,6 +218,7 @@ const CONCEPT_CATEGORIES: ConceptCategory[] = [
   },
   {
     id: "financial-disclosure",
+    icon: ScrollText,
     title: "رابعاً: المفاهيم والمصطلحات المتعلقة بإقرارات الذمة المالية",
     concepts: [
       {
@@ -343,6 +349,7 @@ const CONCEPT_CATEGORIES: ConceptCategory[] = [
   },
   {
     id: "sectors",
+    icon: Landmark,
     title: "خامساً: تعريف القطاعات",
     concepts: [
       {
@@ -400,12 +407,12 @@ const CONCEPT_CATEGORIES: ConceptCategory[] = [
       },
       {
         id: "corruption-crimes-prosecution",
-        term: "نيابة مكافحة الفساد",
+        term: "نيابة جرائم الفساد",
         definition: "النيابة العامة المتخصصة بالنظر في جرائم الفساد.",
       },
       {
         id: "corruption-crimes-court",
-        term: "محكمة مكافحة الفساد",
+        term: "محكمة جرائم الفساد",
         definition: "هيئة المحكمة المختصة بالنظر في جرائم الفساد.",
       },
     ],
@@ -425,21 +432,24 @@ const CARD_ICONS: LucideIcon[] = [
   Landmark,
 ];
 
+const card =
+  "glow-card rounded-2xl border border-border bg-card shadow-soft transition-shadow hover:shadow-elevated";
+const iconBox =
+  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold-light bg-warm text-gold-ink";
+
 function ConceptCard({ concept, index }: { concept: Concept; index: number }) {
   const Icon = CARD_ICONS[index % CARD_ICONS.length];
   return (
-    <article className="group h-full rounded-[22px] border border-border bg-card shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lg">
-      <div className="flex h-full min-h-[260px] flex-col rounded-[22px] bg-card p-7 text-right sm:p-8">
-        <div className="mb-6 flex justify-end">
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft transition-transform duration-200 group-hover:scale-105">
-            <Icon className="h-6 w-6" aria-hidden="true" />
-          </span>
-        </div>
-        <h3 className="text-xl font-bold leading-8 text-foreground">{concept.term}</h3>
-        <p className="mt-4 whitespace-pre-line text-base leading-8 text-muted-foreground">
-          {concept.definition}
-        </p>
-      </div>
+    <article className={`${card} p-5 md:p-6`}>
+      <h3 className="flex items-center gap-3 text-lg font-bold leading-relaxed text-primary md:text-xl">
+        <span className={iconBox}>
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <span>{concept.term}</span>
+      </h3>
+      <p className="mt-4 whitespace-pre-line text-justify text-lg leading-loose text-foreground/85">
+        {concept.definition}
+      </p>
     </article>
   );
 }
@@ -459,14 +469,14 @@ function PrintDocument({ categories }: { categories: ConceptCategory[] }) {
       </header>
 
       {categories.map((category) => (
-        <section key={category.id} className="print-doc__section">
+        <section key={category.id} className="print-doc__section" lang="ar" dir="rtl">
           <h2>{category.title}</h2>
           <table>
             <tbody>
               {category.concepts.map((concept) => (
                 <tr key={concept.id}>
                   <th scope="row">{concept.term}</th>
-                  <td>{concept.definition}</td>
+                  <td className="text-justify">{concept.definition}</td>
                 </tr>
               ))}
             </tbody>
@@ -490,50 +500,43 @@ function Concepts() {
   };
 
   return (
-    <SiteLayout>
+    <SiteLayout className="concepts-page">
       <div className="print:hidden">
-        <PageHeader
-          eyebrow={t("concepts.eyebrow")}
-          title={t("concepts.title")}
-          description={t("concepts.desc")}
-        />
+        <PageHeader title={t("concepts.title")} showDivider={false} />
 
-        <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8" dir="rtl">
-          <div className="mb-10 flex justify-start">
+        <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
+          <div className="mb-8 flex ltr:justify-start rtl:justify-end">
             <button
+              type="button"
               onClick={onExportPdf}
               disabled={exporting}
-              className="inline-flex items-center gap-1.5 rounded-lg gradient-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-soft transition-opacity hover:opacity-90 disabled:opacity-60 print:hidden"
+              className="focus-ring inline-flex items-center gap-2 rounded-lg gradient-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-soft transition-opacity hover:opacity-90 disabled:opacity-60"
             >
-              <FileDown className="h-4 w-4" /> {t("concepts.downloadPdf")}
+              <FileDown className="h-4 w-4" aria-hidden="true" /> {t("concepts.downloadPdf")}
             </button>
           </div>
 
-          <div className="space-y-16">
-            {CONCEPT_CATEGORIES.map((category, categoryIndex) => (
-              <section
-                key={category.id}
-                className={categoryIndex > 0 ? "border-t border-border/70 pt-12" : ""}
-              >
-                <div className="mb-8">
-                  <h2 className="text-3xl font-bold leading-10 text-foreground md:text-4xl">
-                    {category.title}
-                  </h2>
-                  <p className="mt-2 text-sm font-semibold text-muted-foreground">
-                    {t("concepts.categoryCount", { count: category.concepts.length })}
-                  </p>
-                </div>
-
-                <div className="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
-                  {category.concepts.map((concept, conceptIndex) => (
-                    <ConceptCard
-                      key={concept.id}
-                      concept={concept}
-                      index={categoryIndex * 10 + conceptIndex}
+          <div className="space-y-4" lang="ar" dir="rtl">
+            {CONCEPT_CATEGORIES.map((category) => (
+              <details key={category.id} className={`group/topic ${card}`}>
+                <summary className="focus-ring cursor-pointer list-none rounded-2xl p-4 md:p-6 [&::-webkit-details-marker]:hidden">
+                  <h2 className="flex items-center gap-3 text-lg font-bold leading-relaxed text-primary md:gap-4 md:text-2xl">
+                    <span className={iconBox}>
+                      <category.icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="flex-1">{category.title}</span>
+                    <ChevronDown
+                      className="h-5 w-5 shrink-0 text-gold-ink motion-safe:transition-transform group-open/topic:rotate-180"
+                      aria-hidden="true"
                     />
+                  </h2>
+                </summary>
+                <div className="grid gap-4 rounded-b-2xl border-t border-gold-light/60 bg-surface p-4 lg:grid-cols-2 lg:p-6">
+                  {category.concepts.map((concept, index) => (
+                    <ConceptCard key={concept.id} concept={concept} index={index} />
                   ))}
                 </div>
-              </section>
+              </details>
             ))}
           </div>
         </section>

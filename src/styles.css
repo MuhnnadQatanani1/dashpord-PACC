@@ -396,12 +396,6 @@
 
   /* ---- Top bar: navy with gold underline ---- */
   header.top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 30px;
-    background: var(--navy);
-    color: #fff;
     border-bottom: 4px solid var(--gold);
   }
   header.top .t {
@@ -524,53 +518,106 @@
   .glow-card::before { animation: none; }
 }
 
-/* Static vector map of Palestine */
-.static-map-bg {
-  fill: var(--warm);
-  stroke: var(--gold-light);
-  stroke-width: 1.6;
-  vector-effect: non-scaling-stroke;
+:is(.about-page, .concepts-page) header.top {
+  border-bottom-color: transparent;
 }
-.static-map-gov {
-  stroke: #ffffff;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-  transition: filter 160ms ease;
-  cursor: pointer;
+
+:is(.about-page, .concepts-page, .spotlight-cards) .glow-card::before {
+  animation-play-state: paused;
 }
-.static-map-gov:hover,
-.static-map-gov.is-hover {
-  filter: brightness(0.9) saturate(1.05);
+
+.concepts-page .glow-card:has(> summary:focus-visible)::before,
+.spotlight-cards .glow-card:has(summary:focus-visible)::before {
+  animation-play-state: running;
 }
-.static-map-gov.is-active {
-  filter: brightness(0.84) saturate(1.1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .static-map-gov {
-    transition: none;
+
+@media (hover: hover) {
+  :is(.about-page, .concepts-page, .spotlight-cards) .glow-card:hover::before {
+    animation-play-state: running;
   }
 }
 
-
-/* Hero mini-chart motion — subtle, single pass */
-.chart-line-draw {
-  stroke-dasharray: 240;
-  stroke-dashoffset: 240;
-  animation: chart-draw 1.8s ease-out 0.3s forwards;
+:root {
+  --site-header-height: calc(6rem + 4px);
 }
-@keyframes chart-draw {
+
+@media (min-width: 64rem) {
+  :root {
+    --site-header-height: calc(7rem + 4px);
+  }
+}
+
+.hero-plots {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aa-motion]) .hero-illustration {
+    transform: translate3d(var(--illustration-x, 0px), var(--illustration-y, 0px), 0);
+    transition: transform 180ms ease-out;
+  }
+
+  html:not([data-aa-motion]) .hero-plots {
+    display: block;
+    animation: hero-plots-finish 180ms 1050ms ease-out forwards;
+  }
+
+  .hero-plot-up,
+  .hero-plot-across {
+    transform-box: fill-box;
+  }
+
+  .hero-plot-up {
+    transform-origin: center bottom;
+    animation: preparation-bars 780ms 100ms ease-out both;
+  }
+
+  .hero-plot-across {
+    transform-origin: left center;
+    animation: hero-plot-across 880ms 140ms ease-out both;
+  }
+
+  .hero-plot-ring {
+    stroke-dasharray: 100;
+    animation: hero-plot-sweep 900ms 100ms ease-out both;
+  }
+
+  html:not([data-aa-motion]) .preparation-bar {
+    transform-origin: bottom;
+    animation: preparation-bars 650ms ease-out both;
+  }
+
+  html:not([data-aa-motion]) .preparation-bar:nth-child(2) { animation-delay: 70ms; }
+  html:not([data-aa-motion]) .preparation-bar:nth-child(3) { animation-delay: 140ms; }
+  html:not([data-aa-motion]) .preparation-bar:nth-child(4) { animation-delay: 210ms; }
+
+  html:not([data-aa-motion]) .preparation-ring {
+    animation: preparation-ring 900ms ease-out both;
+  }
+}
+
+@keyframes hero-plots-finish {
+  to { opacity: 0; }
+}
+
+@keyframes hero-plot-across {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-plot-sweep {
+  from { stroke-dashoffset: 100; }
   to { stroke-dashoffset: 0; }
 }
-.chart-bar-grow {
-  transform: scaleY(0);
-  animation: chart-bar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-@keyframes chart-bar {
+
+@keyframes preparation-bars {
+  from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .chart-line-draw { stroke-dashoffset: 0; animation: none; }
-  .chart-bar-grow { transform: none; animation: none; }
+
+@keyframes preparation-ring {
+  from { transform: rotate(-360deg); }
+  to { transform: rotate(0); }
 }
 
 /* Print / Save-as-PDF: keep only page content, preserve colors */
@@ -598,10 +645,33 @@
   main {
     padding: 0 !important;
   }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .hero-plots {
+    display: none;
+  }
   .shadow-soft,
   .shadow-elevated {
     box-shadow: none !important;
     border-color: #d6dae0 !important;
+  }
+  .spotlight-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .glow-card,
+  .kpi {
+    break-inside: avoid;
+  }
+  .spotlight-cards .glow-card {
+    background: #fff;
+  }
+  /* Chromium's PDF renderer can paint the masked gradient over the card text. */
+  .glow-card::before {
+    content: none;
   }
 }
 

@@ -1,19 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
-import { getReports } from "@/lib/reports.functions";
-import { ReportList } from "@/components/reports/ReportList";
-
-const CATEGORIES = ["surveys"] as const;
+import { ReportsEmptyState } from "@/components/reports/ReportsEmptyState";
 
 export const Route = createFileRoute("/reports/surveys")({
   component: SurveysReport,
-  loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData({
-      queryKey: ["reports", CATEGORIES.join(",")],
-      queryFn: () => getReports({ data: { categories: [...CATEGORIES] } }),
-    });
-  },
   head: () => {
     const dict = dictionaries[getLocale()];
     return {
@@ -36,7 +27,7 @@ function SurveysReport() {
         </div>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">{t("reports.descSurveys")}</p>
       </div>
-      <ReportList categories={[...CATEGORIES]} />
+      <ReportsEmptyState />
     </section>
   );
 }

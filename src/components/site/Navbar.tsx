@@ -30,7 +30,6 @@ const NAV: NavItem[] = [
     label: "nav.data",
     children: [
       { to: "/dashboard", label: "nav.dashboard" },
-      { to: "/spotlight", label: "nav.spotlight" },
       { to: "/indicators", label: "nav.spotlight" },
       { to: "/stories", label: "nav.stories" },
     ],
@@ -76,11 +75,6 @@ const SEARCH_ITEMS: Array<NavLeaf & { keywords: string }> = [
     to: "/dashboard",
     label: "nav.dashboard",
     keywords: "لوحة البيانات التفاعلية dashboard charts filters مؤشرات",
-  },
-  {
-    to: "/map",
-    label: "nav.map",
-    keywords: "التحليل الجغرافي geographic map خريطة محافظات شكاوى توزيع",
   },
   {
     to: "/indicators",
@@ -146,7 +140,7 @@ function SiteSearch({ id, onNavigate }: { id: string; onNavigate?: () => void })
   };
 
   return (
-    <div className="relative w-full xl:w-60">
+    <div className="relative w-full xl:w-40 2xl:w-60">
       <label className="sr-only" htmlFor={id}>
         {t("search.label")}
       </label>
@@ -258,9 +252,17 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { t, toggle } = useLocale();
   return (
-    <header className="top fixed inset-x-0 top-0 z-[9999] bg-navy">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-8">
-        <div className="flex shrink-0 items-center">
+    <header className="top fixed inset-x-0 top-0 z-[9999] bg-navy print:hidden">
+      <div className="mx-auto flex min-h-24 max-w-[92rem] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-28 lg:gap-5 lg:px-8">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            aria-label={t("common.logoAlt")}
+            className="focus-ring flex h-14 w-12 items-center justify-center rounded-lg p-1 sm:h-16 sm:w-14"
+          >
+            <img src="/observatory-logo.png" alt="" className="h-full w-full object-contain" />
+          </Link>
           <a
             href="https://www.pacc.ps/"
             target="_blank"
@@ -268,7 +270,11 @@ export function Navbar() {
             aria-label={t("footer.officialSite")}
             className="focus-ring flex items-center rounded-md"
           >
-            <img src="/pacc-logo.png" alt="PACC" className="h-8 w-14 shrink-0 object-contain" />
+            <img
+              src="/pacc-logo.png"
+              alt="PACC"
+              className="h-12 w-10 shrink-0 object-contain sm:h-14 sm:w-14"
+            />
           </a>
         </div>
 
@@ -280,8 +286,10 @@ export function Navbar() {
               <Link
                 key={n.to}
                 to={n.to}
-                activeProps={{ className: "bg-gold text-navy" }}
-                className="focus-ring rounded-md px-4 py-2.5 text-base font-semibold tracking-wide text-white/95 transition-colors hover:bg-white/15 hover:text-white"
+                activeProps={{ className: "bg-gold text-navy hover:bg-gold-light" }}
+                inactiveProps={{ className: "text-white/95 hover:bg-white/15 hover:text-white" }}
+                activeOptions={{ exact: true }}
+                className="focus-ring rounded-md px-4 py-2.5 text-base font-semibold tracking-wide transition-colors"
               >
                 {t(n.label)}
               </Link>
@@ -321,7 +329,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="xl:hidden border-t border-gold/40 bg-navy">
+        <div className="max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-gold/40 bg-navy xl:hidden">
           <nav className="mx-auto grid max-w-7xl gap-1 px-4 py-3">
             <div className="mb-2 lg:hidden">
               <SiteSearch id="site-search-mobile" onNavigate={() => setOpen(false)} />
@@ -331,8 +339,10 @@ export function Navbar() {
                 key={c.to}
                 to={c.to}
                 onClick={() => setOpen(false)}
-                activeProps={{ className: "bg-gold text-navy" }}
-                className="rounded-md px-3.5 py-2.5 text-[15px] font-semibold text-white/95 hover:bg-white/15 hover:text-white"
+                activeProps={{ className: "bg-gold text-navy hover:bg-gold-light" }}
+                inactiveProps={{ className: "text-white/95 hover:bg-white/15 hover:text-white" }}
+                activeOptions={{ exact: true }}
+                className="rounded-md px-3.5 py-2.5 text-[15px] font-semibold transition-colors"
               >
                 {t(c.label)}
               </Link>

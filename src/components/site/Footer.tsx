@@ -6,8 +6,8 @@ export function Footer() {
   const { t } = useLocale();
   return (
     <footer className="mt-24 border-t-[3px] border-gold bg-navy text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 text-start lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-16 text-start sm:px-6 lg:px-8 lg:py-20">
+        <div className="grid gap-12 md:grid-cols-4 lg:gap-16">
           <div className="md:col-span-2">
             <div className="inline-flex flex-col items-center gap-2">
               <a
@@ -27,14 +27,14 @@ export function Footer() {
                 <img src="/observatory-logo.png" alt="" className="h-16 w-20 object-contain" />
               </Link>
             </div>
-            <p className="mt-5 max-w-md text-sm leading-8 text-white/85 md:text-base">
+            <p className="mt-6 max-w-md text-justify text-base leading-loose text-white/85">
               {t("footer.aboutText")}
             </p>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-gold-light">{t("footer.quickLinks")}</h4>
-            <ul className="mt-4 space-y-2 text-sm opacity-85">
+            <h4 className="text-lg font-semibold text-gold-light">{t("footer.quickLinks")}</h4>
+            <ul className="mt-5 space-y-3 text-base opacity-90">
               <li>
                 <Link to="/about" className="hover:opacity-100">
                   {t("footer.about")}
@@ -48,11 +48,6 @@ export function Footer() {
               <li>
                 <Link to="/concepts" className="hover:opacity-100">
                   {t("footer.concepts")}
-                </Link>
-              </li>
-              <li>
-                <Link to="/methodology" className="hover:opacity-100">
-                  {t("footer.methodology")}
                 </Link>
               </li>
               <li>
@@ -79,8 +74,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-gold-light">{t("footer.contact")}</h4>
-            <ul className="mt-4 space-y-3 text-sm opacity-85">
+            <h4 className="text-lg font-semibold text-gold-light">{t("footer.contact")}</h4>
+            <ul className="mt-5 space-y-4 text-base opacity-90">
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" /> {t("footer.contactLocation")}
               </li>
@@ -105,7 +100,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gold/30 pt-6 text-xs text-gold-light/80 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/30 pt-6 text-xs text-gold-light/80 md:flex-row">
           <div>{t("footer.rights", { year: new Date().getFullYear() })}</div>
           <div>{t("footer.note")}</div>
         </div>

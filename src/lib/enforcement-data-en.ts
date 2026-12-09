@@ -6,95 +6,98 @@
  */
 
 export const DATA_EN: Record<string, string> = {
+  "التكييفات القانونية": "Legal classifications",
   // ---- generic / axis labels ----
   المجموع: "Total",
   Total: "Total",
   السنة: "Year",
   الجرم: "Offence",
-  الجريمة: "Crime",
+  الجريمة: "Offence",
   القطاع: "Sector",
-  "طريقة الاستلام": "Receipt method",
-  "التكييف القانوني": "Legal classification",
+  "طريقة الاستلام": "Method of Submission",
+  "التكييف القانوني": "Legal characterization",
   "القطاع/الجهة": "Sector / entity",
 
   // ---- legislations ----
-  "قانون/قرار بقانون": "Law / decree-law",
-  "مرسوم أو قرار رئاسي": "Presidential decree or decision",
-  "نظام أو لائحة أو قرار مجلس وزراء": "Regulation/bylaw/cabinet decision",
+  "قانون/قرار بقانون": "Law-By-Decree",
+  "مرسوم أو قرار رئاسي": "Presidential decree or resolution",
+  "نظام أو لائحة أو قرار مجلس وزراء": "Regulation, bylaw or Council of Ministers resolution",
   "تعليمات أو قرارات تنظيمية": "Instructions or regulatory decisions",
 
   // ---- complaints by source ----
   "أفراد-ذكر": "Individuals – Male",
   "أفراد-أنثى": "Individuals – Female",
-  "أفراد-ذكر وأنثى معاً": "Individuals – Male & Female",
+  "أفراد-ذكر وأنثى معاً": "Individuals – Male and female jointly*",
   مؤسسات: "Institutions",
-  "مجهول/غير معروف": "Unknown / unspecified",
+  "مجهول/غير معروف": "Anonymous / Unknown",
 
   // ---- receipt method ----
-  "الحضور الشخصي وتسليم باليد": "In-person attendance & hand delivery",
-  "جهات ومؤسسات رسمية": "Official bodies & institutions",
+  "الحضور الشخصي وتسليم باليد": "In-person attendance and hand delivery",
+  "جهات ومؤسسات رسمية": "Official bodies and institutions",
   الرصد: "Monitoring",
-  "الوسائل والتطبيقات الإلكترونية": "Electronic means & applications",
+  "الوسائل والتطبيقات الإلكترونية": "Electronic means and applications",
 
   // ---- sectors ----
   "مؤسسات عامة": "Public institutions",
-  "هيئات محلية": "Local bodies",
+  "هيئات محلية": "Local authorities",
   "مؤسسات المجتمع المدني": "Civil society organizations",
   "قطاع خاص": "Private sector",
-  "مؤسسات تعليمية ومراكز بحثية": "Educational institutions & research centers",
+  "مؤسسات تعليمية ومراكز بحثية": "Educational institutions and research centers",
   "مؤسسات دولية": "International institutions",
-  "مكلفون بأداء خدمة عامة": "Private individuals entrusted with public duty",
+  "مكلفون بأداء خدمة عامة": "Persons entrusted with performance of public service",
   "مؤسسات منظمة التحرير": "PLO institutions",
-  "غير خاضعين": "Not subject",
-  أخرى: "Others",
+  "غير خاضعين": "Non-subjects",
+  أخرى: "Other",
 
   // ---- completed complaints / procedures ----
-  حفظ: "Closed (no action)",
+  حفظ: "Preserved",
   "عدم الاختصاص": "Lack of jurisdiction",
-  "إحالة الى النائب العام": "Referred to the Public Prosecutor",
-  "إحالة لنيابات أخرى لعدم اختصاص": "Referred to other prosecutions, lack of jurisdiction",
-  "إحالة لمحكمة مكافحة الفساد": "Referred to the Anti-Corruption Court",
-  "ضم لملفات أخرى": "Merged with other files",
-  "عدد المدانين": "Number of convicted",
+  "عدم اختصاص": "Lack of jurisdiction",
+  "إحالة الى النائب العام": "Referral to the Attorney General",
+  "إحالة الى نيابات أخرى لعدم اختصاص":
+    "Referral to other prosecution offices for lack of jurisdiction",
+  "إحالة لمحكمة جرائم الفساد": "Referral to the Corruption Crimes Court",
+  "ضم لملفات أخرى": "Consolidated with Other Files",
+  "عدد المدانين": "Number of convicted persons",
 
   // ---- referred by source ----
-  "هيئة مكافحة الفساد": "Anti-Corruption Commission",
-  "النائب العام": "Public Prosecutor",
-  "منبثقة عن قضية أخرى": "Arising from another case",
-  "واردة من جهات أخرى": "Received from other entities",
-  "المجموع القضايا الواردة": "Total cases received",
+  "هيئة مكافحة الفساد": "PACC",
+  "النائب العام": "Attorney General",
+  "منبثقة عن قضية أخرى": "Arising from separate case",
+  "واردة من جهات أخرى": "Received from other bodies",
+  "مجموع القضايا الواردة": "Cases received – Total",
   ذكر: "Male",
   أنثى: "Female",
-  "المجموع المشتبه بهم": "Total suspects",
+  "مجموع المشتبه بهم": "Suspects referred to the Prosecution – Total",
   "شخص معنوي": "Legal person",
-  "المجموع أفراد": "Total individuals",
+  "المجموع أفراد": "Individuals – Total",
 
   // ---- court verdicts ----
   إدانة: "Conviction",
   براءة: "Acquittal",
-  "انقضاء الدعوى الجزائية": "Limitation of the criminal action",
+  "انقضاء الدعوى الجزائية": "Extinguishment of the criminal action",
 
   // ---- offences / qualifications ----
-  "اساءة استعمال السلطة": "Abuse of power",
+  "اساءة استعمال السلطة": "Misuse of Office",
   "إساءة استعمال السلطة": "Abuse of power",
   "التزوير/إعطاء مصدقات كاذبة/استعمال سند مزور":
-    "Forgery / giving false certificates / using forged documents",
+    "Forgery / issuing false certifications / using a forged instrument",
   "التزوير والتزييف": "Forgery and counterfeiting",
   "إساءة الائتمان": "Breach of trust",
   الاختلاس: "Embezzlement",
   "التهاون في القيام بالواجبات الوظيفية": "Negligence in performing official duties",
-  "التهاون في أداء الواجبات الوظيفية": "Negligence in performing official duties",
+  "التهاون في أداء الواجبات الوظيفية": "Complacency in carrying out office duties",
   الرشوة: "Bribery",
-  "الكسب غير المشروع": "Illicit gain",
-  "قبول الواسطة والمحسوبية والمحاباة": "Accepting nepotism and favoritism",
+  "الكسب غير المشروع": "Illicit enrichment",
+  "قبول الواسطة والمحسوبية والمحاباة": "Accepting nepotism, favoritism and cronyism",
   "استثمار الوظيفة": "Exploitation of office",
   "الاستثمار الوظيفي / الحصول على منفعة شخصية / الاتجار غير المشروع":
-    "Exploitation of office / personal gain / unlawful trading",
+    "Abuse of Public Office / Obtaining a Personal Benefit / Illicit Trading",
   "عدم الإفصاح عن تضارب المصالح": "Failure to disclose conflict of interest",
   "غسل الأموال الناتجة عن جرائم فساد": "Money laundering from corruption crimes",
   "غسل الأموال": "Money laundering",
   "المتاجرة بالنفوذ": "Trading in influence",
-  "إعاقة سير العدالة": "Obstructing justice",
+  "إعاقة سير العدالة": "Obstruction of justice",
   "عدم اختصاص قبل مرحلة التحري": "Lack of jurisdiction before the investigation stage",
   "جرائم لا تشكل فساد": "Crimes not constituting corruption",
 
@@ -114,6 +117,7 @@ export const DATA_EN: Record<string, string> = {
   "2024 (تفصيل الجنس)": "2024 (gender breakdown)",
 
   // ---- value names ----
+  الشكاوى: "Complaints",
   "الشكاوى والبلاغات": "Complaints and reports",
   الملفات: "Files",
   "التوزيع الكلي للفترة": "Total distribution for the period",

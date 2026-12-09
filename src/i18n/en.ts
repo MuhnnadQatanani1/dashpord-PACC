@@ -32,8 +32,7 @@ export const en: Dict = {
   "nav.efforts": "Anti-Corruption Efforts",
   "nav.data": "Data & Analysis",
   "nav.dashboard": "Interactive Dashboard",
-  "nav.spotlight": "Figures in Focus",
-  "nav.map": "Geographic Analysis",
+  "nav.spotlight": "Figures and Ratios in Focus",
   "nav.stories": "Data Stories",
   "nav.reports": "Reports",
   "nav.annual": "Annual & Periodic Reports",
@@ -51,14 +50,14 @@ export const en: Dict = {
 
   "footer.quickLinks": "Quick Links",
   "footer.aboutText":
-    "A national platform for monitoring and analyzing corruption, integrity, and governance indicators, supporting decision-makers and strengthening transparency and accountability in Palestine.",
+    "A national platform for monitoring and analyzing integrity, transparency, and anti-corruption indicators, supporting decision-makers and strengthening transparency and accountability in Palestine.",
   "footer.about": "About us",
   "footer.dashboard": "Interactive Dashboard",
   "footer.concepts": "Concepts & Terms",
   "footer.methodology": "Methodology",
   "footer.contactPage": "Contact Us",
   "footer.officialSite": "Commission Website",
-  "footer.contact": "Contact",
+  "footer.contact": "Contact us",
   "footer.contactLocation": "Ramallah - Palestine",
   "footer.rights": "© {year} Anti-Corruption Commission - All rights reserved.",
   "footer.note":
@@ -83,7 +82,7 @@ export const en: Dict = {
   "reports.eyebrow": "Reports",
   "reports.title": "National Observatory Reports",
   "reports.description":
-    "Periodic and specialized publications summarizing integrity and anti-corruption indicators in Palestine.",
+    "Publications from the National Observatory for Integrity and Anti-Corruption Indicators.",
   "reports.annual": "Annual & Periodic Reports",
   "reports.specialized": "Specialized Reports",
   "reports.surveys": "Opinion Surveys",
@@ -104,7 +103,7 @@ export const en: Dict = {
   "reports.view": "View File",
   "reports.download": "Download",
   "reports.comingSoon": "Coming Soon",
-  "reports.emptyTitle": "Not added yet",
+  "reports.emptyTitle": "No reports are currently published.",
   "reports.emptyDesc": "Content will be added to this page later.",
   "reports.noResults": "No matching reports.",
   "reports.uploadedFile": "Attached file",
@@ -163,6 +162,8 @@ export const en: Dict = {
     "Unable to reach the database. The page is currently running with temporary demo data.",
   "auth.adminOnly": "This page is for certified administrators. Sign in to manage portal content.",
   "auth.manageTitle": "Control Panel",
+  "admin.reportsPublicPaused":
+    "Public access to reports is paused. Records remain available for review in the control panel.",
   "admin.totalReports": "Total reports",
   "admin.actions": "Actions",
   "admin.pollTitle": "Visitor ratings",
@@ -274,7 +275,7 @@ export const en: Dict = {
   "home.launchP2":
     "The data published on this platform covers the period 2022 – 2025 and includes complaints and reports, investigation files, referrals to the Attorney General, court verdicts, financial disclosure declarations, and protection requests.",
   "home.kpiEyebrow": "Cumulative indicators",
-  "home.kpiTitle": "Numbers reflecting the performance of the integrity system",
+  "home.kpiTitle": "Law Enforcement in Numbers",
   "home.kpiDesc": "Totals for the years 2022 – 2025 according to the Commission's official data.",
   "home.aboutBadge": "About the Observatory",
   "home.aboutTitle": "From impressions to real numbers",
@@ -330,30 +331,10 @@ export const en: Dict = {
   "home.explore3Desc": "The indicator list and definition cards.",
   "home.explore4Title": "Interactive Dashboard",
   "home.explore4Desc": "KPIs and interactive charts.",
-  "home.explore5Title": "Numbers under the Spotlight",
-  "home.explore5Desc": "Key ratios and digital indicators.",
-  "home.explore6Title": "Geographic Analysis",
-  "home.explore6Desc": "Palestinian governorates data.",
+  "home.explore5Title": "Figures and Ratios in Focus",
+  "home.explore5Desc": "Compare selected official indicators by year.",
   "home.explore7Title": "Data Stories",
-  "home.explore7Desc": "Guided reads of the key findings.",
-  "home.geoEyebrow": "Geographic Analysis",
-  "home.geoTitle": "Complaints and Reports by Governorate",
-  "home.geoDesc":
-    "Distribution of registered complaints and reports across the Palestinian governorates.",
-  "home.geoTotalComplaints": "Total complaints and reports received",
-  "home.geoGovernorateCount": "Governorates",
-  "home.geoTopGovernorate": "Top governorate",
-  "home.geoRegionsTitle": "Breakdown by region",
-  "home.geoDetailsTitle": "Governorate details",
-  "home.geoSelectHint": "Select a governorate on the map to see its data.",
-  "home.geoOpenPage": "Open geographic analysis page",
-  "home.geoOpenPageHint": "Complaint and report distribution by governorate and more details.",
-  "home.geoShare": "Share of total",
-  "home.geoClear": "Change selection",
-  "home.geoLegendLow": "Low complaints and reports",
-  "home.geoLegendHigh": "High",
-  "home.geoLegendLabel": "Blue gradient from low to high",
-  "home.geoLegendColor": "Complaints and reports in the governorate",
+  "home.explore7Desc": "In preparation",
   "home.exploreOpen": "Open",
   "home.ctaBadge": "Confidential · Legal · Protected",
   "home.ctaTitle": "Do you have a corruption report?",
@@ -361,16 +342,6 @@ export const en: Dict = {
     "Published data is statistical and aggregated. Your identity is protected by law and under the highest confidentiality standards.",
   "home.ctaProtection": "Request protection",
   "home.ctaContact": "Contact the Commission",
-
-  "meta.journeyTitle":
-    "The Journey of the Observatory | National Observatory for Integrity and Anti-Corruption Indicators",
-  "meta.journeyDesc":
-    "The interactive timeline of the journey of establishing the National Observatory for Integrity and Anti-Corruption Indicators.",
-  "journey.eyebrow": "The Journey",
-  "journey.title": "From an idea to a national data system",
-  "journey.desc":
-    "An interactive timeline highlighting the main phases of establishing the National Observatory for Integrity and Anti-Corruption Indicators.",
-  "journey.timelineTitle": "The Observatory Timeline",
 
   "meta.storiesTitle": "Data Stories | National Observatory",
   "meta.storiesDesc": "Guided reads of the key findings and trends in corruption indicators.",
@@ -393,32 +364,31 @@ export const en: Dict = {
   "meta.methodDesc":
     "Data collection methodology, indicator calculation, confidentiality safeguards and whistleblower protection.",
   "method.eyebrow": "Methodology",
-  "method.title": "How does the Observatory build its indicators?",
+  "method.title": "Law Enforcement Indicator Methodology",
   "method.desc":
-    "Full transparency in sources, calculation methods, update cadence, and protection guarantees.",
+    "Data sources, how the indicators are calculated, and limits on comparisons for 2022–2025.",
   "method.item1T": "Data sources",
   "method.item1D":
-    "The Commission's digital incoming register, referral data to the Anti-Corruption Prosecution, the Anti-Corruption Court registry, and the financial disclosure system.",
+    "The first edition draws on administrative records and annual reports from the Commission, the Prosecution, and the Court, alongside limited survey data from the Palestinian Central Bureau of Statistics.",
   "method.item2T": "Indicator methodology",
   "method.item2D":
-    "A weighted formula: (likelihood of occurrence × impact) for each sector to calculate the actual risk level.",
-  "method.item3T": "Update cadence",
-  "method.item3D":
-    "Monthly bulletins, quarterly analytical reports, and a comprehensive annual report.",
+    "The first edition describes the available counts and rates across years and documents gaps that affect comparison. It does not calculate a composite law enforcement score.",
+  "method.item3T": "Reporting period",
+  "method.item3D": "The data cover 2022–2025. Availability varies by indicator and year.",
   "method.item4T": "Data privacy",
   "method.item4D":
     "All published data is aggregated and statistical and contains no personal information.",
   "method.item5T": "Whistleblower protection",
   "method.item5D":
     "Full commitment to the highest confidentiality standards under Palestinian law, protecting witnesses and sources.",
-  "method.scaleTitle": "The Unified Scale List",
+  "method.scaleTitle": "Measurement Framework",
   "method.scaleIntro":
-    "The Commission, in cooperation with the World Bank mission, developed the 'Unified Scale List' based on two pillars:",
+    "The Observatory’s framework covers law enforcement and anti-corruption efforts.",
   "method.scale1T": "Law Enforcement Scale",
   "method.scale1D":
-    "Performance of the Commission, the Prosecution and the courts in pursuing corruption.",
-  "method.scale2T": "Integrity and Transparency Promotion Scale",
-  "method.scale2D": "Prevention efforts and community participation for each sector.",
+    "Tracks law enforcement outcomes using the indicators for which data are available in the first edition.",
+  "method.scale2T": "Anti-Corruption Efforts",
+  "method.scale2D": "In preparation.",
 
   "meta.contactTitle": "Report / Contact | National Observatory",
   "meta.contactDesc":
@@ -515,69 +485,51 @@ export const en: Dict = {
 
   "meta.aboutTitle": "About us | National Observatory for Integrity and Anti-Corruption Indicators",
   "meta.aboutDesc":
-    "The National Observatory for Integrity, Governance and Anti-Corruption Indicators: establishment, vision, mission, objectives, creation journey, and data sources.",
-  "about.eyebrow": "About us",
+    "Learn about the origins, vision, mission, objectives, and data sources of the National Observatory for Integrity and Anti-Corruption Indicators.",
   "about.title": "About us",
   "about.desc":
-    "A pioneering national initiative launched by the Anti-Corruption Commission to monitor integrity, governance and anti-corruption indicators based on official figures and data.",
+    "The Anti-Corruption Commission established the National Observatory to monitor and analyze indicators of integrity, governance, and anti-corruption using official data.",
   "about.intro":
-    "The Anti-Corruption Commission sought to establish an effective, reliable and highly credible national observatory for integrity, governance and anti-corruption indicators, based on the Anti-Corruption Law No. 1 of 2005 and its amendments, and in commitment to the cross-sectoral national strategy to promote integrity and combat corruption 2020-2023, which is concerned with collecting and providing information on manifestations of corruption and its prevention, by preparing national and sectoral indicators, monitoring and analyzing them, in a way that serves the development of integrity and governance policies and corruption prevention measures in the state, and working to establish a database and information systems, and exchanging them with relevant bodies and entities in corruption cases at home and abroad.",
+    "The Commission established the Observatory under Anti-Corruption Law No. 1 of 2005, as amended, and within the framework of the 2020–2023 cross-sectoral national strategy for integrity and anti-corruption. The Observatory collects data to develop, monitor, and analyze national and sectoral indicators that inform integrity and governance policies and corruption prevention measures. It also works to build a database and facilitate information exchange with relevant institutions in Palestine and abroad.",
   "about.refTitle": "Reference framework",
-  "about.ref1": "• Anti-Corruption Law No. 1 of 2005 and its amendments.",
+  "about.ref1": "Anti-Corruption Law No. 1 of 2005 and its amendments.",
   "about.ref2":
-    "• The cross-sectoral national strategy to promote integrity and combat corruption 2020-2023.",
-  "about.ref3": "• The United Nations Convention against Corruption (UNCAC).",
+    "The cross-sectoral national strategy to promote integrity and combat corruption 2020-2023.",
+  "about.ref3": "The United Nations Convention against Corruption (UNCAC).",
   "about.visionT": "Vision",
   "about.vision":
-    "An effective, reliable and highly credible national observatory for integrity and anti-corruption indicators",
+    "An effective, trusted national observatory for integrity and anti-corruption indicators.",
   "about.missionT": "Mission",
   "about.mission":
-    "Providing information on manifestations of corruption and its prevention, by preparing national and sectoral indicators, monitoring and analyzing them, to serve the development of integrity and governance policies and corruption prevention measures in the state",
-  "about.objectivesEyebrow": "Objectives",
-  "about.objectivesTitle": "Objectives of the National Observatory",
+    "Develop, monitor, and analyze national and sectoral indicators on corruption and its prevention to inform integrity and governance policies.",
+  "about.objectivesTitle": "Objectives of the Observatory",
   "about.objectivesIntro":
-    "The Observatory generally aims to monitor and provide data to build a comprehensive base for producing integrity, governance and anti-corruption indicators, to assess the spread of corruption in Palestine, formulate and amend policies, and enable accountability and measurement of success and failure. The Observatory provides data and statistical indicators related to the reality of integrity, governance and anti-corruption efforts in Palestine, for the following considerations:",
+    "The Observatory develops indicators of integrity, governance, and anti-corruption and makes data available to analyze trends, monitor policy outcomes, and support accountability.",
   "about.obj1":
-    "The right of the Palestinian citizen to obtain information about efforts made in combating corruption and preventive measures, ensuring easy access to and understanding of the information by users.",
+    "Give citizens access to information on anti-corruption efforts and preventive measures in a clear, accessible form.",
   "about.obj2":
-    "Building a time series of data related to anti-corruption efforts and organizing its presentation to enable analysis and extraction of improvement opportunities, as it constitutes a reference for decision-making and policy formulation.",
+    "Build a time series of anti-corruption data and present it in a form that supports analysis, identifies opportunities for improvement, and informs decisions and policy.",
   "about.obj3":
-    "Raising awareness of all segments of the Palestinian society, including decision-makers and experts targeted in international indicators and measures.",
+    "Build awareness of relevant international indicators and measures across Palestinian society, including among policymakers and experts.",
   "about.obj4":
-    "Enhancing the trust of users and partners in anti-corruption efforts and contributing to changing the mental impression about these efforts.",
-  "about.journeyTitle": "The journey of establishing the Observatory",
-  "about.journeySubtitle": "Seven main sequential and interconnected phases",
-  "about.journeyDesc":
-    "The Observatory's journey was divided into seven main, sequential and interrelated phases, open to development and improvement based on practical experience and developments, and capable of expansion in line with international experiences and requirements.",
-  "about.phase": "Phase {n}",
-  "about.jstep1": "Diagnosing the reality of available data",
-  "about.jstep2": "Selecting measures and indicators in light of available data",
-  "about.jstep3": "Agreeing on the basic rules for the methodology of reading and analyzing data",
-  "about.jstep4": "Building a computerized program for the Observatory",
-  "about.jstep5": "Preparing and issuing specialized analytical reports",
-  "about.jstep6": "A plan for consultation with partners and expanding databases",
-  "about.jstep7": "Publishing, dissemination and exchange of expertise",
+    "Strengthen public and institutional trust in anti-corruption efforts by making information about these efforts available.",
   "about.dataTitle": "Data sources",
   "about.data1":
     "Anti-Corruption Commission: administrative records and annual reports on complaints and reports, investigation files and referrals, protection requests, and financial disclosures, covering 2022–2025.",
   "about.data2":
-    "Anti-Corruption Prosecution and Anti-Corruption Court: administrative records and annual reports on criminal investigation files, referrals, cases, and judgments for 2022–2025, including court data available through the Mizan system.",
+    "Anti-Corruption Prosecution and Anti-Corruption Court: administrative records and annual reports on criminal investigation files, referrals, cases, and judgments for 2022–2025.",
   "about.data3":
     "Palestinian Central Bureau of Statistics: the 2023 Rule of Law and Access to Justice Survey for bribery experience indicator 16.5.1. Survey results differ from administrative complaint and report records and do not measure the Commission’s performance.",
 
   "meta.conceptsTitle": "Concepts & Terms | National Observatory",
   "meta.conceptsDesc":
-    "Definition cards for the concepts and terms adopted by the National Observatory for Integrity, Governance and Anti-Corruption Indicators.",
-  "concepts.eyebrow": "Concepts & Terms",
-  "concepts.title": "Definition cards for concepts and terms",
-  "concepts.desc":
-    "A simplified introduction to the terms adopted by the National Observatory, with the reference framework for integrity, transparency and anti-corruption efforts according to its five criteria.",
+    "Definitions of the terms used by the National Observatory for Integrity and Anti-Corruption Indicators.",
+  "concepts.title": "Concepts and Terms",
   "concepts.glossaryTitle": "Concepts & Terms",
   "concepts.glossaryDesc":
     "Concise definitions of the most commonly used words and terms within the Observatory's data and reports.",
   "concepts.downloadPdf": "Download PDF",
   "concepts.categoryLabel": "Section {number}",
-  "concepts.categoryCount": "{count} concepts",
   "concepts.noResults": "No matching results",
   "concepts.enforceTitle": "Law Enforcement",
   "concepts.enforceDesc":
@@ -614,24 +566,6 @@ export const en: Dict = {
   "concepts.g6Def":
     "A measurable statistical quantity or ratio observable over time, reflecting the performance of an entity or system in a specific aspect of integrity, governance and anti-corruption.",
 
-  "meta.mapTitle": "Geographic Analysis | National Corruption Indicators Observatory",
-  "meta.mapDesc":
-    "Map of Palestine and available geographic data on complaint distribution by governorate.",
-  "meta.mapOgDesc": "Map of Palestine and available geographic data by governorate.",
-  "map.eyebrow": "Geographic Analysis",
-  "map.title": "Map of Palestine and available geographic data",
-  "map.desc": "",
-  "map.summaryTitle": "Geographic coverage",
-  "map.summaryDesc":
-    "West Bank governorates use one uniform color. Color does not indicate the number of complaints and reports or the level of corruption.",
-  "map.governoratesTitle": "West Bank governorates",
-  "map.complaintsUnit": "Complaints and reports",
-  "map.governoratesNote":
-    "Unfortunately, Gaza Strip data are not included because of conditions in the Strip over the past few years. Missing data do not mean there were no complaints and reports.",
-  "map.filterTitle": "Year filter:",
-  "map.allYears": "All years",
-  "map.loading": "Loading map…",
-
   "meta.effortsTitle": "Main Indicators of Anti-Corruption Efforts | National Observatory",
   "meta.effortsDesc":
     "Main indicators of efforts to promote integrity, transparency and anti-corruption according to the reference framework adopted by the Observatory.",
@@ -640,7 +574,7 @@ export const en: Dict = {
   "efforts.desc": "",
   "efforts.intro": "",
   "efforts.downloadPdf": "Download PDF",
-  "efforts.inProgress": "Under preparation",
+  "efforts.inProgress": "In preparation",
   "efforts.printOrg":
     "National Observatory for Integrity, Governance and Anti-Corruption Indicators",
   "efforts.printTitle": "Main Indicators of Anti-Corruption Efforts",
@@ -687,14 +621,15 @@ export const en: Dict = {
     "Law enforcement indicators of the Anti-Corruption Commission, the Prosecution and the Anti-Corruption Court according to the adopted official framework.",
   "mainInd.eyebrow": "Main Indicators",
   "mainInd.title": "Law Enforcement Indicators",
-  "mainInd.desc": "",
+  "mainInd.desc": "The indicators listed in the National Observatory’s 2022–2025 report.",
   "mainInd.intro": "",
-  "mainInd.downloadPdf": "Download PDF",
+  "mainInd.downloadPdf": "Download the indicator list as a PDF",
+  "mainInd.search": "Search indicators",
+  "mainInd.noResults": "No indicators match your search.",
   "mainInd.groupCount": "{count} indicators",
   "mainInd.cardNumber": "Indicator {num}",
   "mainInd.viewDetails": "View details",
-  "mainInd.printOrg":
-    "National Observatory for Integrity, Governance and Anti-Corruption Indicators",
+  "mainInd.printOrg": "National Observatory for Integrity and Anti-Corruption Indicators",
   "mainInd.printTitle": "Law Enforcement Indicators",
   "mainInd.printIntro": "",
   "mainInd.colNum": "No.",
@@ -739,32 +674,36 @@ export const en: Dict = {
 
   "dash2.eyebrow": "Data Dashboard",
   "dash2.title": "Law Enforcement Indicators",
-  "dash2.desc": "",
-  "dash2.filterTitle": "Year filter:",
+  "dash2.desc":
+    "Explore indicators from the official records of the Commission, the Prosecution, and the Court for 2022–2025. Choose reporting years or open a data table to see the detailed values.",
+  "dash2.filterTitle": "Choose the year",
   "dash2.allYears": "All years",
   "dash2.summaryNote": "The summary reflects the selected years only ({years}).",
   "dash2.carryOverNote":
     "May include complaints, reports, files and cases carried over from previous years",
-  "dash2.sectionTitle": "Data Dashboard",
-  "dash2.hoverHint": "Hover over any chart to see its value and share",
-  "dash2.spotlight": "Numbers under the Spotlight",
+  "dash2.sectionTitle": "Detailed Indicators",
+  "dash2.hoverHint": "View values in each chart or its data table.",
+  "dash2.spotlight": "Figures and Ratios in Focus",
   "dash2.showData": "Show data",
   "dash2.hideData": "Hide",
   "dash2.kpiTotal": "Total {value}",
   "dash2.kpiTotalFiles": "Total {value} cases",
   "dash2.kpiTotalPersons": "Total {value} individuals",
-  "dash2.ind1T": "Number of legislations or provisions enhancing corruption prevention",
+  "dash2.ind1T":
+    "Legislation enacted or amended on integrity, transparency, and corruption prevention",
   "dash2.ind2T": "Complaints and reports by submission source",
   "dash2.ind3T": "Complaints and reports by sector of the reported entity",
   "dash2.ind4T": "Complaints and reports by receipt method",
-  "dash2.ind5T": "Investigation files at the Commission by legal classification",
+  "dash2.ind5T": "Investigation files completed by the Commission, by legal classification",
   "dash2.ind6T": "Number of complaints and reports completed at the Anti-Corruption Commission",
-  "dash2.ind7T": "Files referred to the Anti-Corruption Prosecution by source",
-  "dash2.ind8T": "Prosecution files referred to court by crime",
-  "dash2.ind9T": "Prosecution files completed by procedure",
+  "dash2.ind7T":
+    "Criminal investigation files received by the Anti-Corruption Prosecution, by source",
+  "dash2.ind8T": "Legal classifications in indictments at the Anti-Corruption Prosecution",
+  "dash2.ind9T":
+    "Criminal investigation files completed by the Anti-Corruption Prosecution, by procedure",
   "dash2.ind10T": "Defendants referred to the Anti-Corruption Court by gender",
   "dash2.ind11T": "Cases settled by verdict by outcome",
-  "dash2.ind12T": "Number of convicted persons in the Anti-Corruption Court",
+  "dash2.ind12T": "Persons convicted in cases decided by the Anti-Corruption Court",
   "dash2.ind13T": "Complaints and reports by submission source",
   "dash2.ind14T": "Complaints and reports by receipt method",
   "dash2.max4Note":
@@ -774,12 +713,12 @@ export const en: Dict = {
   "dash2.toggleDataAria": "Toggle data table",
 
   "ind.eyebrow": "Numbers under the Spotlight",
-  "ind.title": "Numbers and ratios under the Spotlight",
-  "ind.desc": "",
-  "ind.yearLabel": "Year:",
+  "ind.title": "Figures and Ratios in Focus",
+  "ind.desc":
+    "Selected indicators from the Observatory’s 2022–2025 report. Choose one or more years to explore the figures and percentages.",
+  "ind.yearLabel": "Reporting years",
   "ind.allYears": "All years",
-  "ind.filterNote":
-    "The figures and ratios above are recalculated for the selected years only ({years}).",
+  "ind.filterNote": "Reporting years shown: {years}",
   "ind.sectionTitle": "Numbers in the Spotlight",
-  "ind.backToDashboard": "← Data Dashboard",
+  "ind.backToDashboard": "Return to the data dashboard",
 };

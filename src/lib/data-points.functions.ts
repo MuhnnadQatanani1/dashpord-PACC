@@ -84,8 +84,8 @@ const DASHBOARD_TABLES: Array<{ key: string; table: SubTable; label: string }> =
   },
   {
     key: "dashboard.prosecutionFilesReferredToCourtByCrime",
-    label: dashboardData.prosecutionFilesReferredToCourtByCrime.title,
-    table: dashboardData.prosecutionFilesReferredToCourtByCrime,
+    label: dashboardData.prosecutionFilesByIndictment.title,
+    table: dashboardData.prosecutionFilesByIndictment,
   },
   {
     key: "dashboard.prosecutionFilesCompletedByProcedure",

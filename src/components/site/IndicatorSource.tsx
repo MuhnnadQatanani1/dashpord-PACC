@@ -15,9 +15,9 @@ export function IndicatorSource({
     /^(filesReferredToProsecution|prosecutionFiles|defendantsReferred)/.test(dataKey);
   const isLegislation = dataKey === "legislations";
   const institution = isCourt
-    ? pick("محكمة مكافحة الفساد", "Anti-Corruption Court")
+    ? pick("محكمة جرائم الفساد", "Anti-Corruption Court")
     : isProsecution
-      ? pick("نيابة مكافحة الفساد", "Anti-Corruption Prosecution")
+      ? pick("نيابة جرائم الفساد", "Anti-Corruption Prosecution")
       : pick("هيئة مكافحة الفساد", "Anti-Corruption Commission");
   const period = (years.size ? [...years] : [2022, 2023, 2024, 2025])
     .sort((a, b) => a - b)
@@ -45,7 +45,7 @@ export function IndicatorSource({
                 )
               : isProsecution
                 ? pick(
-                    "السجلات الإدارية والتقارير السنوية لملفات التحقيق الجزائي والإحالات لدى نيابة مكافحة الفساد، كما جُمعت في تقرير المرصد للفترة 2022–2025. الأعداد تصف حركة الملفات ومخرجاتها، وقد تشمل ملفات مدورة من سنوات سابقة.",
+                    "السجلات الإدارية والتقارير السنوية لملفات التحقيق الجزائي والإحالات لدى نيابة جرائم الفساد، كما جُمعت في تقرير المرصد للفترة 2022–2025. الأعداد تصف حركة الملفات ومخرجاتها، وقد تشمل ملفات مدورة من سنوات سابقة.",
                     "Administrative records and annual reports on criminal investigation files and referrals at the Anti-Corruption Prosecution, compiled in the Observatory report for 2022–2025. Counts describe file activity and outcomes and may include carryovers from earlier years.",
                   )
                 : pick(

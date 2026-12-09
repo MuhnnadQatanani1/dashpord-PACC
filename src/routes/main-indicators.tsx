@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { isIndicatorVisible } from "@/data/publication-policy";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { exportPrintDoc } from "@/lib/export-pdf";
-import { FileDown } from "lucide-react";
+import { FileDown, Search } from "lucide-react";
 
 export const Route = createFileRoute("/main-indicators")({
   component: MainIndicators,
@@ -42,9 +41,9 @@ const BANDS: IndicatorBand[] = [
     labelAr: "المجال الأول",
     labelEn: "Domain 1",
     titleAr:
-      "البيئة التشريعية المتعلقة بمكافحة الفساد على مستوى التشريعات الاساسية والمعززة للوقاية من الفساد والنزاهة والشفافية على مستوى التشريعات في عمومها",
+      "البيئة التشريعية لمكافحة الفساد على مستوى التشريعات الأساسية للنزاهة والشفافية والوقاية من الفساد",
     titleEn:
-      "The legislative environment for combating corruption, covering core legislation and provisions promoting corruption prevention, integrity, and transparency across legislation generally",
+      "The legislative environment for combating corruption, with a focus on core legislation on integrity, transparency, and corruption prevention",
     rows: [
       {
         num: "1",
@@ -81,7 +80,7 @@ const BANDS: IndicatorBand[] = [
       {
         num: "4",
         titleAr: "عدد الملفات التحقيقية لدى هيئة مكافحة الفساد",
-        titleEn: "Number of investigation files opened by the Commission",
+        titleEn: "Number of investigation files at the Anti-Corruption Commission",
         unitAr: "عدد",
         unitEn: "Count",
       },
@@ -94,7 +93,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "6",
-        titleAr: "الملفات التحقيقية المحالة من هيئة مكافحة الفساد الى نيابة مكافحة الفساد",
+        titleAr: "الملفات التحقيقية المحالة من هيئة مكافحة الفساد إلى نيابة جرائم الفساد",
         titleEn:
           "Investigation files referred by the Anti-Corruption Commission to the Anti-Corruption Prosecution",
         unitAr: "عدد",
@@ -102,7 +101,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "7",
-        titleAr: "عدد المشتبه بهم المحالين من هيئة مكافحة الفساد الى نيابة مكافحة الفساد",
+        titleAr: "عدد المشتبه بهم المحالين من هيئة مكافحة الفساد إلى نيابة جرائم الفساد",
         titleEn:
           "Number of suspects referred by the Anti-Corruption Commission to the Anti-Corruption Prosecution",
         unitAr: "عدد",
@@ -110,7 +109,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "8",
-        titleAr: "عدد ملفات التحقيق الجزائي الواردة لنيابة مكافحة الفساد",
+        titleAr: "عدد ملفات التحقيق الجزائي الواردة لنيابة جرائم الفساد",
         titleEn:
           "Number of criminal investigation files received by the Anti-Corruption Prosecution",
         unitAr: "عدد",
@@ -118,14 +117,14 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "9",
-        titleAr: "ملفات التحقيق الجزائي المنجزة لدى نيابة مكافحة الفساد",
+        titleAr: "ملفات التحقيق الجزائي المنجزة لدى نيابة جرائم الفساد",
         titleEn: "Criminal investigation files finalized by the Anti-Corruption Prosecution",
         unitAr: "عدد",
         unitEn: "Count",
       },
       {
         num: "10",
-        titleAr: "عدد الموقوفين على ذمة التحقيق بقضايا الفساد لدى نيابة مكافحة الفساد",
+        titleAr: "عدد الموقوفين على ذمة التحقيق بقضايا الفساد لدى نيابة جرائم الفساد",
         titleEn:
           "Number of persons detained pending investigation in corruption cases at the Anti-Corruption Prosecution",
         unitAr: "عدد",
@@ -133,7 +132,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "11",
-        titleAr: "المتهمين المحالين من نيابة مكافحة الفساد لمحكمة مكافحة الفساد",
+        titleAr: "المتهمون المحالون من نيابة جرائم الفساد لمحكمة جرائم الفساد",
         titleEn:
           "Defendants referred by the Anti-Corruption Prosecution to the Anti-Corruption Court",
         unitAr: "عدد",
@@ -141,14 +140,14 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "12",
-        titleAr: "القضايا المفصولة بحكم في محكمة مكافحة الفساد",
+        titleAr: "القضايا المفصولة بحكم في محكمة جرائم الفساد",
         titleEn: "Cases adjudicated by a ruling in the Anti-Corruption Court",
         unitAr: "عدد",
         unitEn: "Count",
       },
       {
         num: "13",
-        titleAr: "المدانين في القضايا المفصولة بحكم في محكمة مكافحة الفساد",
+        titleAr: "المدانون في القضايا المفصولة بحكم في محكمة جرائم الفساد",
         titleEn: "Persons convicted in cases adjudicated by the Anti-Corruption Court",
         unitAr: "عدد",
         unitEn: "Count",
@@ -162,7 +161,7 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "15",
-        titleAr: "مدة معالجة الشكاوى والبلاغات والقضية عبر مراحل إنفاذ القانون",
+        titleAr: "مدة معالجة الشكوى والقضية عبر مراحل إنفاذ القانون",
         titleEn: "Time taken to process complaints and cases across law-enforcement stages",
         unitAr: "مدة زمنية",
         unitEn: "Time period",
@@ -198,14 +197,14 @@ const BANDS: IndicatorBand[] = [
       },
       {
         num: "20",
-        titleAr: "طلبات الحماية الواردة لهيئة مكافحة الفساد",
+        titleAr: "طلبات الحماية الواردة إلى هيئة مكافحة الفساد",
         titleEn: "Protection requests received by the Commission",
         unitAr: "عدد",
         unitEn: "Count",
       },
       {
         num: "21",
-        titleAr: "عدد طلبات التظلم على طلبات الحماية الواردة لهيئة مكافحة الفساد",
+        titleAr: "عدد طلبات التظلم على طلبات الحماية الواردة إلى هيئة مكافحة الفساد",
         titleEn:
           "Number of grievances (appeals) filed against protection requests received by the Commission",
         unitAr: "عدد",
@@ -283,7 +282,7 @@ const BANDS: IndicatorBand[] = [
       {
         num: "31",
         titleAr:
-          "نسبة أعضاء النيابة العامة العاملين في نيابة مكافحة الفساد إلى إجمالي أعضاء النيابة العامة",
+          "نسبة أعضاء النيابة العامة العاملين في نيابة جرائم الفساد إلى إجمالي أعضاء النيابة العامة",
         titleEn:
           "Percentage of Public Prosecution members working in the Anti-Corruption Prosecution out of all Public Prosecution members",
         unitAr: "نسبة",
@@ -292,11 +291,6 @@ const BANDS: IndicatorBand[] = [
     ],
   },
 ];
-
-const VISIBLE_BANDS: IndicatorBand[] = BANDS.map((band) => ({
-  ...band,
-  indicators: band.indicators.filter((ind) => isIndicatorVisible(ind.id)),
-})).filter((band) => band.indicators.length > 0);
 
 /** Single gold band for every indicator card — one colour, not a rainbow. */
 const INDICATOR_COLORS = [
@@ -363,7 +357,7 @@ function PrintDocument() {
         {intro && <p className="print-doc__intro">{intro}</p>}
       </header>
 
-      {VISIBLE_BANDS.map((band) => (
+      {BANDS.map((band) => (
         <section key={band.id} className="print-doc__section">
           <h2>
             {isArabic ? band.labelAr : band.labelEn}: {isArabic ? band.titleAr : band.titleEn}
@@ -395,6 +389,20 @@ function PrintDocument() {
 function MainIndicators() {
   const { t, locale } = useLocale();
   const [exporting, setExporting] = useState(false);
+  const [query, setQuery] = useState("");
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/[أإآ]/g, "ا")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .trim();
+  const search = normalize(query);
+  const visibleBands = BANDS.map((band) => ({
+    ...band,
+    rows: band.rows.filter((row) =>
+      normalize(`${row.num} ${row.titleAr} ${row.titleEn}`).includes(search),
+    ),
+  })).filter((band) => band.rows.length > 0);
   const onExportPdf = async () => {
     setExporting(true);
     try {
@@ -407,29 +415,56 @@ function MainIndicators() {
   return (
     <SiteLayout>
       <div className="print:hidden">
-        <PageHeader eyebrow={t("mainInd.eyebrow")} title={t("mainInd.title")} />
+        <PageHeader title={t("mainInd.title")} description={t("mainInd.desc")} />
 
         <section className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between ltr:md:flex-row-reverse">
+            <div className="w-full max-w-md">
+              <label
+                htmlFor="indicator-search"
+                className="mb-2 block text-sm font-semibold text-heading"
+              >
+                {t("mainInd.search")}
+              </label>
+              <div className="relative">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                />
+                <input
+                  id="indicator-search"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  className="focus-ring w-full rounded-lg border border-border bg-card py-2.5 pe-3 ps-9 text-sm"
+                />
+              </div>
+            </div>
             <button
+              type="button"
               onClick={onExportPdf}
               disabled={exporting}
-              className="inline-flex items-center gap-1.5 rounded-lg gradient-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground shadow-soft transition-opacity hover:opacity-90 disabled:opacity-60 print:hidden"
+              className="focus-ring mr-auto inline-flex items-center gap-1.5 self-start rounded-lg gradient-accent px-4 py-2.5 md:self-auto text-sm font-semibold text-accent-foreground shadow-soft transition-opacity hover:opacity-90 disabled:opacity-60 print:hidden"
             >
-              <FileDown className="h-4 w-4" /> {t("mainInd.downloadPdf")}
+              <FileDown className="h-4 w-4" aria-hidden="true" /> {t("mainInd.downloadPdf")}
             </button>
           </div>
 
+          <p
+            role="status"
+            className={visibleBands.length ? "sr-only" : "text-sm text-muted-foreground"}
+          >
+            {visibleBands.length
+              ? t("mainInd.groupCount", {
+                  count: visibleBands.reduce((sum, band) => sum + band.rows.length, 0),
+                })
+              : t("mainInd.noResults")}
+          </p>
           <div className="space-y-16">
-            {VISIBLE_BANDS.map((band) => {
+            {visibleBands.map((band) => {
               return (
                 <section key={band.id}>
                   <div className="mb-6 max-w-[900px]">
-                    <div className="mb-3 text-sm font-semibold text-muted-foreground">
-                      <span>{locale === "ar" ? band.labelAr : band.labelEn}</span>
-                      <span className="px-2">·</span>
-                      <span>{t("mainInd.groupCount", { count: band.rows.length })}</span>
-                    </div>
                     <h2 className="text-[26px] font-semibold leading-[1.45] text-primary">
                       {locale === "ar" ? band.titleAr : band.titleEn}
                     </h2>

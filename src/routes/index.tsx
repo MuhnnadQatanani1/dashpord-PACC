@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { LatestReportsSection } from "@/components/site/LatestReportsSection";
 import { HeroVisual } from "@/components/site/HeroVisual";
-// mock-data removed
-// removed unused EnforcementCharts import
-import { getDashboardSummary, YEARS as ENFORCEMENT_YEARS } from "@/lib/enforcement-kpis";
+import { dataQuality } from "@/lib/mock-data";
+import { getDashboardSummary } from "@/lib/enforcement-kpis";
+import { YEARS as ENFORCEMENT_YEARS } from "@/components/site/EnforcementCharts";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import {
   BarChart3,
@@ -40,11 +39,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { t, d, pick, dir, locale } = useLocale();
-  const dq = { completeness: 100, timeliness: "2022–2025", lastUpdated: "2025" };
+  const { t, d, dir, locale } = useLocale();
   const summaryKpis = getDashboardSummary(new Set<number>(ENFORCEMENT_YEARS));
   const heroStats = [
-    { icon: CalendarCheck, label: t("home.heroStatUpdated"), value: d(dq.lastUpdate) },
+    { icon: CalendarCheck, label: t("home.heroStatUpdated"), value: d(dataQuality.lastUpdate) },
     { icon: LayoutGrid, label: t("home.heroStatIndicators"), value: "31" },
   ];
 
@@ -54,7 +52,7 @@ function Home() {
       <section className="cover relative isolate overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-dots opacity-60" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 text-start lg:grid-cols-2 lg:px-8 lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 text-start print:grid-cols-2 print:gap-6 print:py-8 lg:grid-cols-2 lg:px-8 lg:py-28">
           <div className="reveal">
             <div className="badge mb-6 inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -63,7 +61,7 @@ function Home() {
             <h1 className="section-title !border-0 !p-0 text-balance text-3xl font-extrabold md:text-4xl lg:text-[2.75rem]">
               {t("home.heroTitle")}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground md:text-lg">
+            <p className="mt-5 max-w-xl text-justify text-base leading-loose text-muted-foreground md:text-lg">
               {t("home.heroDesc")}
             </p>
 
@@ -84,7 +82,7 @@ function Home() {
                     <span className="text-sm font-semibold">{s.label}</span>
                   </div>
                   <div className="mt-2 text-2xl font-extrabold text-heading" dir={dir}>
-                    {s.value}
+                    <bdi>{s.value}</bdi>
                   </div>
                 </div>
               ))}
@@ -120,8 +118,6 @@ function Home() {
           <p className="note-line">{t("dash2.carryOverNote")}</p>
         </div>
       </section>
-
-      <LatestReportsSection />
 
       {/* QUICK NAV CARDS */}
       <section className="bg-warm py-20">
@@ -165,13 +161,15 @@ function Home() {
               <Link
                 key={c.to}
                 to={c.to}
-                className="focus-ring group rounded-xl border border-card-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-gold hover:shadow-elevated"
+                className="focus-ring group rounded-xl border border-card-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-gold hover:shadow-elevated print:break-inside-avoid"
               >
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent ring-1 ring-inset ring-gold/30">
                   <c.icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-heading">{c.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{c.desc}</p>
+                <p className="mt-2 text-justify text-sm leading-relaxed text-muted-foreground">
+                  {c.desc}
+                </p>
                 <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
                   {t("home.exploreOpen")}{" "}
                   <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -194,7 +192,9 @@ function Home() {
               <h2 className="text-3xl font-extrabold text-white md:text-4xl">
                 {t("home.ctaTitle")}
               </h2>
-              <p className="mt-3 text-base leading-8 text-white/85">{t("home.ctaDesc")}</p>
+              <p className="mt-3 text-justify text-base leading-loose text-white/85">
+                {t("home.ctaDesc")}
+              </p>
             </div>
             <div className="flex flex-wrap justify-start gap-3 md:justify-end">
               <a

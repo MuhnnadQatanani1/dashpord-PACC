@@ -15,6 +15,7 @@ import {
   type TooltipProps,
 } from "recharts";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { dashboardData, type SubTable } from "@/data/dashboardData";
 import { useLocale } from "@/i18n";
 import { DATA_EN } from "@/lib/enforcement-data-en";
@@ -27,16 +28,21 @@ const LEGEND = { align: "center", verticalAlign: "bottom" } as const;
 
 export const YEARS = [2022, 2023, 2024, 2025] as const;
 
-/** Fixed chart width so every chart renders at a static, non-fluid size. */
-export const CHART_W = 700;
+const AXIS = { fontSize: 13 } as const;
+const AXIS_STYLE = { axisLine: false, tickLine: false, tickMargin: 8 } as const;
+const VALUE_AXIS = { ...AXIS_STYLE, orientation: "right", width: 52 } as const;
 
-const AXIS = { fontSize: 11 } as const;
+const CHART_ANIMATION = {
+  animationBegin: 0,
+  animationDuration: 950,
+  animationEasing: "ease-out",
+} as const;
 
 const TOOLTIP_STYLE = {
   borderRadius: 10,
   border: "1px solid var(--tooltip-border)",
   background: "var(--tooltip-bg)",
-  fontSize: 12,
+  fontSize: 14,
 } as const;
 
 export type YearFilter = Set<number>;
@@ -68,24 +74,81 @@ function useContainerWidth<T extends HTMLElement>() {
   return { ref, width };
 }
 
-/** Static wrapper: each chart fills its own box (width = container, height given). */
-function ChartBox({ h, children }: { h: number; children: (w: number) => ReactNode }) {
+/** Keep each chart's space until it enters the viewport. */
+function ChartBox({
+  h,
+  children,
+}: {
+  h: number;
+  children: (width: number, animate: boolean) => ReactNode;
+}) {
   const { ref, width } = useContainerWidth<HTMLDivElement>();
-  const w = width > 0 ? width : CHART_W;
+  const [entered, setEntered] = useState(false);
+  const [printWidth, setPrintWidth] = useState<number | null>(null);
+
+  useEffect(() => {
+    const beforePrint = () => {
+      const available = ref.current?.clientWidth ?? 0;
+      if (available > 0) {
+        // Render off-screen charts before the browser snapshots the page for printing.
+        flushSync(() => setPrintWidth(Math.min(available, 560)));
+      }
+    };
+    const afterPrint = () => setPrintWidth(null);
+    window.addEventListener("beforeprint", beforePrint);
+    window.addEventListener("afterprint", afterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", beforePrint);
+      window.removeEventListener("afterprint", afterPrint);
+    };
+  }, [ref]);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setEntered(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setEntered(true);
+        observer.disconnect();
+      },
+      { threshold: 0.12 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  const chartWidth = printWidth ?? width;
   return (
-    <div ref={ref} className="w-full overflow-x-auto" style={{ minHeight: h }}>
-      <div style={{ width: w, height: h }}>{children(w)}</div>
+    <div ref={ref} dir="ltr" className="w-full overflow-x-auto" style={{ minHeight: h }}>
+      {(entered || printWidth !== null) && chartWidth > 0 && (
+        <div className="print:mx-auto" style={{ width: chartWidth, height: h }}>
+          {children(
+            chartWidth,
+            printWidth === null &&
+              !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+              !document.documentElement.hasAttribute("data-aa-motion"),
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
 function YearTooltip({ active, payload, label }: TooltipProps<number, string>) {
+  const { dir } = useLocale();
   if (!active || !payload || payload.length === 0) return null;
   return (
     <div
       style={{
         ...TOOLTIP_STYLE,
-        direction: "rtl",
+        direction: dir,
         padding: "8px 12px",
       }}
     >
@@ -107,16 +170,6 @@ function sumValid(values: Array<number | null | undefined>): number {
 
 // generic builders ----------------------------------------------------------
 
-function LegendBlock({ items, format }: { items: string[]; format: (s: string) => string }) {
-  return (
-    <Legend
-      {...LEGEND}
-      wrapperStyle={{ fontSize: 11, paddingTop: 8 }}
-      formatter={(value: string) => format(String(value))}
-    />
-  );
-}
-
 /** rows: [{year, catA, catB, ...}] -> stacked bar */
 function StackedRows({
   rows,
@@ -130,7 +183,7 @@ function StackedRows({
   const tr = useTr();
   return (
     <ChartBox h={height}>
-      {(w) => (
+      {(w, animate) => (
         <BarChart
           data={rows}
           width={w}
@@ -138,13 +191,13 @@ function StackedRows({
           margin={{ top: 8, right: 8, left: 0, bottom: 8 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-color)" vertical={false} />
-          <XAxis dataKey="year" tick={AXIS} interval={0} />
-          <YAxis tick={AXIS} orientation="right" />
+          <XAxis dataKey="year" tick={AXIS} interval={0} {...AXIS_STYLE} />
+          <YAxis tick={AXIS} {...VALUE_AXIS} />
           <Tooltip
             content={<YearTooltip />}
             cursor={{ fill: "var(--color-accent)", fillOpacity: 0.08 }}
           />
-          <Legend {...LEGEND} wrapperStyle={{ fontSize: 11, paddingTop: 8 }} />
+          <Legend {...LEGEND} wrapperStyle={{ fontSize: 13, paddingTop: 12 }} />
           {cats.map((c, i) => (
             <Bar
               key={c}
@@ -153,7 +206,8 @@ function StackedRows({
               stackId="s"
               fill={CHART_COLORS[i % CHART_COLORS.length]}
               radius={i === cats.length - 1 ? [6, 6, 0, 0] : [0, 0, 0, 0]}
-              animationDuration={700}
+              isAnimationActive={animate}
+              {...CHART_ANIMATION}
             />
           ))}
         </BarChart>
@@ -175,7 +229,7 @@ function GroupedRows({
   const tr = useTr();
   return (
     <ChartBox h={height}>
-      {(w) => (
+      {(w, animate) => (
         <BarChart
           data={rows}
           width={w}
@@ -183,13 +237,13 @@ function GroupedRows({
           margin={{ top: 8, right: 8, left: 0, bottom: 8 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-color)" vertical={false} />
-          <XAxis dataKey="year" tick={AXIS} interval={0} />
-          <YAxis tick={AXIS} orientation="right" />
+          <XAxis dataKey="year" tick={AXIS} interval={0} {...AXIS_STYLE} />
+          <YAxis tick={AXIS} {...VALUE_AXIS} />
           <Tooltip
             content={<YearTooltip />}
             cursor={{ fill: "var(--color-accent)", fillOpacity: 0.08 }}
           />
-          <Legend {...LEGEND} wrapperStyle={{ fontSize: 11, paddingTop: 8 }} />
+          <Legend {...LEGEND} wrapperStyle={{ fontSize: 13, paddingTop: 12 }} />
           {cats.map((c, i) => (
             <Bar
               key={c}
@@ -198,7 +252,8 @@ function GroupedRows({
               fill={CHART_COLORS[i % CHART_COLORS.length]}
               radius={[5, 5, 0, 0]}
               barSize={26}
-              animationDuration={700}
+              isAnimationActive={animate}
+              {...CHART_ANIMATION}
             />
           ))}
         </BarChart>
@@ -222,16 +277,16 @@ function LineRows({
   const tr = useTr();
   return (
     <ChartBox h={height}>
-      {(w) => (
+      {(w, animate) => (
         <LineChart
           data={rows}
           width={w}
           height={height}
-          margin={{ top: 12, right: 8, left: 0, bottom: 8 }}
+          margin={{ top: 12, right: 8, left: 18, bottom: 8 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-color)" />
-          <XAxis dataKey="year" tick={AXIS} interval={0} />
-          <YAxis tick={AXIS} orientation="right" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-color)" vertical={false} />
+          <XAxis dataKey="year" tick={AXIS} interval={0} {...AXIS_STYLE} />
+          <YAxis tick={AXIS} {...VALUE_AXIS} />
           <Tooltip content={<YearTooltip />} />
           <Line
             type="monotone"
@@ -241,7 +296,8 @@ function LineRows({
             strokeWidth={2.5}
             dot={{ r: 5 }}
             activeDot={{ r: 6 }}
-            animationDuration={800}
+            isAnimationActive={animate}
+            {...CHART_ANIMATION}
           />
         </LineChart>
       )}
@@ -284,12 +340,12 @@ function CategorizedBar({
   return (
     <div className="space-y-2">
       {hasMore && (
-        <p className="text-[11px] font-semibold text-muted-foreground">
+        <p className="text-sm font-medium leading-relaxed text-muted-foreground">
           {tr("يعرض أكبر 4 أصناف قيمةً — استخدم زر «عرض البيانات» لرؤية البقية.")}
         </p>
       )}
       <ChartBox h={h}>
-        {(w) => (
+        {(w, animate) => (
           <BarChart
             data={items}
             width={w}
@@ -299,15 +355,15 @@ function CategorizedBar({
             <CartesianGrid strokeDasharray="3 3" stroke="var(--grid-color)" vertical={false} />
             <XAxis
               dataKey="name"
+              {...AXIS_STYLE}
               tick={hideAxisLabels ? false : { ...AXIS, fontSize: 10 }}
               interval={0}
               angle={-35}
               textAnchor="end"
               height={hideAxisLabels ? 16 : 110}
-              tickMargin={6}
               tickFormatter={(v: string) => tr(v)}
             />
-            <YAxis tick={AXIS} orientation="right" />
+            <YAxis tick={AXIS} {...VALUE_AXIS} />
             <Tooltip
               content={({ active, payload }: TooltipProps<number, string>) => {
                 if (!active || !payload || payload.length === 0) return null;
@@ -346,7 +402,8 @@ function CategorizedBar({
               dataKey="value"
               name={labelValueName}
               radius={[6, 6, 0, 0]}
-              animationDuration={700}
+              isAnimationActive={animate}
+              {...CHART_ANIMATION}
               barSize={56}
             >
               {items.map((_, i) => (
@@ -370,9 +427,10 @@ function CategorizedBar({
 function DonutSlices({ slices }: { slices: { name: string; value: number }[] }) {
   const tr = useTr();
   const h = 300;
+  const total = slices.reduce((sum, slice) => sum + slice.value, 0);
   return (
     <ChartBox h={h}>
-      {(w) => (
+      {(w, animate) => (
         <PieChart width={w} height={h}>
           <Pie
             data={slices}
@@ -380,8 +438,12 @@ function DonutSlices({ slices }: { slices: { name: string; value: number }[] }) 
             nameKey="name"
             cx="50%"
             cy="50%"
+            startAngle={90}
+            endAngle={-270}
             innerRadius={62}
             outerRadius={108}
+            isAnimationActive={animate}
+            {...CHART_ANIMATION}
             paddingAngle={2}
             stroke="var(--color-card)"
             strokeWidth={2}
@@ -393,7 +455,6 @@ function DonutSlices({ slices }: { slices: { name: string; value: number }[] }) 
           <Tooltip
             content={({ active, payload }: TooltipProps<number, string>) => {
               if (!active || !payload || payload.length === 0) return null;
-              const total = payload.reduce((s, p) => s + (Number(p.value) || 0), 0);
               return (
                 <div style={{ ...TOOLTIP_STYLE, direction: "rtl", padding: "8px 12px" }}>
                   {payload.map((p, i) => (
@@ -412,7 +473,11 @@ function DonutSlices({ slices }: { slices: { name: string; value: number }[] }) 
               );
             }}
           />
-          <LegendBlock items={slices.map((s) => tr(s.name))} format={tr} />
+          <Legend
+            {...LEGEND}
+            wrapperStyle={{ fontSize: 13, paddingTop: 12 }}
+            formatter={(value: string) => tr(String(value))}
+          />
         </PieChart>
       )}
     </ChartBox>
@@ -575,13 +640,13 @@ export function FilesReferredBySourceChart({ selected }: { selected: YearFilter 
   );
 }
 
-// 8) Prosecution files referred to court by crime (vertical bar without axis labels, ignore null)
-export function CourtByCrimeChart({ selected }: { selected: YearFilter }) {
+// 8) Legal classifications recorded in indictments
+export function ProsecutionIndictmentsChart({ selected }: { selected: YearFilter }) {
   return (
     <CategorizedBar
-      rows={dashboardData.prosecutionFilesReferredToCourtByCrime.data}
+      rows={dashboardData.prosecutionFilesByIndictment.data}
       selected={selected}
-      valueName="الملفات"
+      valueName="التكييفات القانونية"
       hideAxisLabels
     />
   );
@@ -590,7 +655,7 @@ export function CourtByCrimeChart({ selected }: { selected: YearFilter }) {
 // 9) Prosecution files completed by procedure (stacked)
 export function FilesCompletedByProcedureChart({ selected }: { selected: YearFilter }) {
   const cats = [
-    "إحالة لمحكمة مكافحة الفساد",
+    "إحالة لمحكمة جرائم الفساد",
     "حفظ",
     "ضم لملفات أخرى",
     "إحالة الى نيابات أخرى لعدم اختصاص",

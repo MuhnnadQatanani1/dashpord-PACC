@@ -35,7 +35,10 @@ function Methodology() {
       <section className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((i) => (
-            <div key={i.t} className="rounded-xl border border-border bg-card p-6 shadow-soft">
+            <div
+              key={i.t}
+              className="rounded-xl border border-border bg-card p-6 shadow-soft print:break-inside-avoid"
+            >
               <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-lg gradient-accent text-accent-foreground">
                 <i.icon className="h-5 w-5" />
               </div>

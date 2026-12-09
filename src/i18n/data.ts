@@ -2,7 +2,7 @@ import type { Locale } from "./index";
 
 /**
  * English counterparts for Arabic data-driven labels (indicator tables,
- * KPIs, journey milestones, sectors, crimes, governorates, stories…).
+ * KPIs, sectors, crimes, governorates, stories…).
  * Kept separate from the UI dictionary so data files stay untouched;
  * consumers render data labels through `d()` / `dt()`.
  */
@@ -13,21 +13,6 @@ export const dataEn: Record<string, string> = {
   "الملفات المحالة للنائب العام": "Files referred to the Attorney General",
   "القضايا المفصولة بحكم": "Cases concluded with a verdict",
   "المدانون في محكمة مكافحة الفساد": "Convicted persons in the Anti-Corruption Court",
-
-  // Journey milestones
-  "اعتماد منهجية المؤشرات": "Adoption of the indicator methodology",
-  "إطلاق المنصة الرقمية": "Launch of the digital platform",
-  "إصدار التقرير العلني الأول": "Publication of the first public report",
-  "التوسع في الشركاء": "Expanding partnerships",
-  "تحديث المؤشرات": "Updating the indicators",
-  "إطلاق لوحة البيانات التفاعلية": "Launch of the interactive dashboard",
-  "التغطية الجغرافية الكاملة": "Full geographic coverage",
-  "التقرير المفتوح والبيانات المفتوحة": "Open data and open reporting",
-  "توحيد المؤشرات مع المعايير الدولية": "Aligning indicators with international standards",
-  "أتمتة استخراج البيانات": "Automated data extraction",
-  "الإبلاغ عن المخاطر الاستباقية": "Proactive risk reporting",
-  "توسيع نطاق الحوكمة المحلية": "Expanding local governance scope",
-  "أرشفة وإتاحة البيانات للباحثين": "Archiving and providing data to researchers",
 
   // Complaint sources (sheet 28)
   أفراد: "Individuals",
@@ -85,32 +70,6 @@ export const dataEn: Record<string, string> = {
   "قطاع عام": "Public sector",
   جمعيات: "Associations",
   "اتحادات ونقابات": "Unions and syndicates",
-
-  // Journey milestones
-  "الفكرة والتأسيس": "Concept and founding",
-  "نضوج فكرة الانتقال من قياس مدركات الفساد إلى قياس مؤشراته الفعلية بالاعتماد على البيانات الرسمية.":
-    "Maturing the idea of moving from measuring corruption perceptions to measuring its actual indicators based on official data.",
-  "الاستراتيجية الوطنية": "National strategy",
-  "اعتماد الاستراتيجية الوطنية عبر القطاعية لتعزيز النزاهة ومكافحة الفساد التي حدّدت المرصد كأحد أعمدتها.":
-    "Adoption of the cross-sectoral national strategy to promote integrity and combat corruption, which identified the Observatory as one of its pillars.",
-  "إطلاق التقرير العلني الأول": "Launch of the first public report",
-  "أطلقت هيئة مكافحة الفساد التقرير العلني الأول للمرصد الوطني لمؤشرات النزاهة ومكافحة الفساد بحضور رسمي واسع.":
-    "The Anti-Corruption Commission launched the first public report of the National Observatory for Integrity and Anti-Corruption Indicators with wide official attendance.",
-  "ترسيخ منظومة البيانات": "Consolidating the data system",
-  "تسجيل 234 ملفاً تحقيقياً و879 شكوى وبلاغاً؛ اعتماد الجداول الإحصائية الموحّدة لأول مرة.":
-    "Recording 234 investigation files and 879 complaints; unified statistical tables adopted for the first time.",
-  "توسيع منظومة المؤشرات": "Expanding the indicator system",
-  "إضافة مؤشرات جديدة تشمل جرائم الفساد حسب التكييف الأولي، والشكاوى والبلاغات حسب مصدر التقديم ودرجة المشتكى عليه.":
-    "Adding new indicators covering corruption crimes by preliminary classification, and complaints by submission source and defendant rank.",
-  "التدقيق ومعالجة الفجوات": "Auditing and addressing gaps",
-  "توحيد قائمة المقياس وتوثيق التحفظات على أرقام محددة وتصحيحها ضمن نسخ محدَّثة، ورصد بيانات غزة الاستثنائية.":
-    "Standardizing the measurement list, documenting reservations on specific figures and correcting them in updated versions, and monitoring exceptional Gaza data.",
-  "قفزة الأحكام القضائية": "A leap in judicial verdicts",
-  "بلوغ 26 قضية مفصولة بحكم (×2 مقارنة بـ 2024) و95.6% استيفاء لإقرارات الذمة المالية.":
-    "Reaching 26 cases concluded with a verdict (×2 compared to 2024) and 95.6% completion of financial disclosure declarations.",
-  "خارطة الطريق المستقبلية": "Future roadmap",
-  "تطوير المرصد التفاعلي الرقمي، ربط البيانات مع الجهات الشريكة، ونشر بيانات مفتوحة بصيغ قابلة للتحليل الآلي.":
-    "Developing the interactive digital observatory, linking data with partner entities, and publishing open data in machine-readable formats.",
 
   // Data quality
   "يناير 2026": "January 2026",

@@ -500,10 +500,7 @@ function OpinionPollPanel() {
                           <span className="text-sm font-semibold text-primary">
                             {t("admin.pollRating", { rating: response.rating })}
                           </span>
-                          <span
-                            aria-hidden="true"
-                            className="flex items-center text-gold"
-                          >
+                          <span aria-hidden="true" className="flex items-center text-gold">
                             {Array.from({ length: 5 }, (_, index) => (
                               <Star
                                 key={index}
@@ -626,6 +623,10 @@ export function ManageReports() {
           {t("auth.logout")}
         </button>
       </div>
+
+      <p className="mb-6 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-muted-foreground">
+        {t("admin.reportsPublicPaused")}
+      </p>
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-border bg-card p-4 shadow-soft">
