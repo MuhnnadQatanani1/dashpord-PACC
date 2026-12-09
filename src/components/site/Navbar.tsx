@@ -255,14 +255,6 @@ export function Navbar() {
     <header className="top fixed inset-x-0 top-0 z-[9999] bg-navy print:hidden">
       <div className="mx-auto flex min-h-24 max-w-[92rem] items-center justify-between gap-3 px-4 sm:px-6 lg:min-h-28 lg:gap-5 lg:px-8">
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <Link
-            to="/"
-            onClick={() => setOpen(false)}
-            aria-label={t("common.logoAlt")}
-            className="focus-ring flex h-14 w-12 items-center justify-center rounded-lg p-1 sm:h-16 sm:w-14"
-          >
-            <img src="/observatory-logo.png" alt="" className="h-full w-full object-contain" />
-          </Link>
           <a
             href="https://www.pacc.ps/"
             target="_blank"

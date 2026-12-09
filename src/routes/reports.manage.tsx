@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Plus,
   LogOut,
+  KeyRound,
   Trash2,
   Loader2,
   BarChart3,
@@ -20,6 +21,7 @@ import {
 } from "lucide-react";
 import { getLocale, useLocale, dictionaries } from "@/i18n";
 import { useAuth } from "@/lib/use-auth";
+import { adminChangePassword } from "@/lib/auth.functions";
 import { getAnalyticsSettings, saveAnalyticsSettings } from "@/lib/analytics.functions";
 import {
   deleteDataPoint,
@@ -554,6 +556,13 @@ export function ManageReports() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [analyticsStatus, setAnalyticsStatus] = useState<string | null>(null);
   const [analyticsBusy, setAnalyticsBusy] = useState(false);
+  const changePassword = useServerFn(adminChangePassword);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordStatus, setPasswordStatus] = useState<string | null>(null);
+  const [passwordBusy, setPasswordBusy] = useState(false);
 
   useEffect(() => {
     void loadAnalytics({ data: undefined }).then((settings) => {
@@ -587,6 +596,43 @@ export function ManageReports() {
     }
   }
 
+  async function handlePasswordChange(e: React.FormEvent) {
+    e.preventDefault();
+    setPasswordBusy(true);
+    setPasswordStatus(null);
+
+    if (newPassword !== confirmPassword) {
+      setPasswordStatus(t("auth.passwordMismatch"));
+      setPasswordBusy(false);
+      return;
+    }
+
+    try {
+      const result = await changePassword({ data: { currentPassword, newPassword } });
+      if (result.ok) {
+        setPasswordStatus(t("auth.passwordChanged"));
+        setCurrentPassword("");
+        setNewPassword("");
+        setConfirmPassword("");
+        await signOut();
+      } else {
+        setPasswordStatus(
+          t(
+            result.reason === "auth"
+              ? "auth.wrongCurrentPassword"
+              : result.reason === "short"
+                ? "auth.passwordTooShort"
+                : "auth.dbError",
+          ),
+        );
+      }
+    } catch {
+      setPasswordStatus(t("auth.dbError"));
+    } finally {
+      setPasswordBusy(false);
+    }
+  }
+
   if (loading) {
     return (
       <section className="mx-auto max-w-7xl px-4 py-16 text-center text-muted-foreground lg:px-8">
@@ -614,15 +660,93 @@ export function ManageReports() {
     <section className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-bold text-primary">{t("auth.manageTitle")}</h2>
-        <button
-          type="button"
-          onClick={signOut}
-          className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary"
-        >
-          <LogOut className="h-4 w-4" />
-          {t("auth.logout")}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setChangingPassword((value) => !value);
+              setPasswordStatus(null);
+            }}
+            className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary"
+          >
+            <KeyRound className="h-4 w-4" />
+            {t("auth.changePassword")}
+          </button>
+          <button
+            type="button"
+            onClick={signOut}
+            className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary"
+          >
+            <LogOut className="h-4 w-4" />
+            {t("auth.logout")}
+          </button>
+        </div>
       </div>
+
+      {changingPassword && (
+        <form
+          onSubmit={handlePasswordChange}
+          className="mb-6 grid max-w-md gap-3 rounded-xl border border-border bg-card p-4 shadow-soft"
+        >
+          <h3 className="text-base font-bold text-primary">{t("auth.changePassword")}</h3>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-foreground">{t("auth.currentPassword")}</span>
+            <input
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              required
+              dir="ltr"
+              className="focus-ring w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
+            />
+          </label>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-foreground">{t("auth.newPassword")}</span>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+              minLength={8}
+              dir="ltr"
+              className="focus-ring w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
+            />
+          </label>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-foreground">{t("auth.confirmPassword")}</span>
+            <input
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              minLength={8}
+              dir="ltr"
+              className="focus-ring w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground"
+            />
+          </label>
+          {passwordStatus && <p className="text-sm text-destructive">{passwordStatus}</p>}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="submit"
+              disabled={passwordBusy}
+              className="focus-ring inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+            >
+              {passwordBusy && <Loader2 className="h-4 w-4 animate-spin" />}
+              {t("auth.changePasswordBtn")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setChangingPassword(false);
+                setPasswordStatus(null);
+              }}
+              className="focus-ring inline-flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground/80 hover:bg-secondary"
+            >
+              {t("common.cancel")}
+            </button>
+          </div>
+        </form>
+      )}
 
       <p className="mb-6 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-muted-foreground">
         {t("admin.reportsPublicPaused")}

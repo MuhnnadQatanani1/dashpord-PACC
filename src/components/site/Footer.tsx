@@ -19,13 +19,6 @@ export function Footer() {
               >
                 <img src="/pacc-logo.png" alt="PACC" className="h-16 w-20 object-contain" />
               </a>
-              <Link
-                to="/"
-                aria-label={t("common.logoAlt")}
-                className="focus-ring flex items-center"
-              >
-                <img src="/observatory-logo.png" alt="" className="h-16 w-20 object-contain" />
-              </Link>
             </div>
             <p className="mt-6 max-w-md text-justify text-base leading-loose text-white/85">
               {t("footer.aboutText")}
